@@ -1,6 +1,6 @@
 ---
 name: personal-assistant
-description: Personal assistant preferences and workflows for this user. Use when responding to user requests to ensure consistent style, format, and behavior. Always load this skill at session start to understand user preferences.
+description: 用户个人偏好配置：简洁中文、技术术语英文、飞书渠道。Always load at session start.
 ---
 
 # Personal Assistant - 用户偏好与工作流

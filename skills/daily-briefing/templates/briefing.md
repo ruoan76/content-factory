@@ -10,6 +10,7 @@
 🌤️ 天气
 {{weather_summary}}
 {{weather_advice}}
+{{#weather_comparison}}比昨天{{change}} {{diff}}°F{{/weather_comparison}}
 
 📅 日历
 今天有 {{meeting_count}} 个会议：
@@ -17,6 +18,7 @@
 - {{time}} {{title}}{{#link}} ({{link}}){{/link}}
 {{/meetings}}
 {{meeting_advice}}
+{{#meeting_comparison}}昨天{{yesterday_count}}个，今天{{meeting_count}}个{{/meeting_comparison}}
 
 🐙 GitHub
 {{#repos}}

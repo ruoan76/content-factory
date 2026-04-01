@@ -32,6 +32,7 @@ description: Generate automated daily briefings with weather, calendar, GitHub a
 🌤️ 天气
 [天气状况]，[温度]，[降雨概率]
 [简短建议，如"带伞"、"注意防晒"]
+[可选：比昨天高/低 X°F]
 
 📅 日历
 今天有 [N] 个会议：
@@ -39,6 +40,7 @@ description: Generate automated daily briefings with weather, calendar, GitHub a
 - [时间] [会议名]
 ...
 [如有即将开始的会议，提前 30 分钟提醒]
+[可选：昨天 N 个，今天 M 个]
 
 🐙 GitHub
 [项目名]:
@@ -77,6 +79,10 @@ curl -s "wttr.in/Los+Angeles?format=%l:+%c+%t+(feels+like+%f),+%w+wind,+%h+humid
 - 降雨概率（%）
 - 风速
 
+**昨日对比**:
+- 读取 `memory/heartbeat-state.json` 中的昨天气温
+- 计算差值，生成"比昨天高/低 X°F"
+
 ### 日历 (gog 技能)
 ```bash
 gog calendar events primary --from "$(date -I)" --to "$(date -I -d 'tomorrow')" --json
@@ -86,6 +92,10 @@ gog calendar events primary --from "$(date -I)" --to "$(date -I -d 'tomorrow')" 
 - 会议数量
 - 会议时间 + 名称
 - 会议链接（如有）
+
+**昨日对比**:
+- 读取 `memory/heartbeat-state.json` 中的昨天会议数
+- 生成"昨天 X 个，今天 Y 个"
 
 ### GitHub (github 技能)
 ```bash
