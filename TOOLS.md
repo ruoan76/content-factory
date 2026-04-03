@@ -70,6 +70,39 @@ afplay output.aiff
 
 ---
 
+## 📧 Gmail 配置（工作）
+
+| 项目 | 配置 |
+|------|------|
+| **邮箱地址** | ruoan724996@gmail.com |
+| **用途** | GitHub 账号关联、调查问卷系统、工作邮件 |
+| **SMTP** | smtp.gmail.com:587 (TLS) |
+| **IMAP** | imap.gmail.com:993 (SSL) |
+| **授权码** | ✅ 已配置（应用专用密码） |
+
+### 配置步骤
+
+1. **获取应用专用密码**：
+   - 登录 Google 账号 → 安全 → 应用专用密码
+   - 生成 16 位密码
+
+2. **配置到环境变量**：
+   ```bash
+   export GMAIL_USER="ruoan724996@gmail.com"
+   export GMAIL_APP_PASSWORD="YOUR_APP_PASSWORD"
+   ```
+
+3. **测试连接**：
+   ```bash
+   # IMAP 测试
+   openssl s_client -connect imap.gmail.com:993
+   
+   # SMTP 测试
+   openssl s_client -connect smtp.gmail.com:587 -starttls
+   ```
+
+---
+
 ## 🪨 Obsidian 配置
 
 **仓库位置**: `~/Documents/Obsidian/ruoan/knowledge1/`

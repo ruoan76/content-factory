@@ -1,0 +1,135 @@
+{
+  "name": "Gmail + 写作自动化工作流",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "每日定时触发",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:5679/webhook",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "skill",
+              "value": "article-writer"
+            },
+            {
+              "name": "topic",
+              "value": "每日自动文章"
+            },
+            {
+              "name": "style",
+              "value": "technical"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "http-request",
+      "name": "调用 OpenClaw 写作",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "to": "ruoan724996@gmail.com",
+        "subject": "📝 新文章已生成",
+        "messageType": "text",
+        "message": "=你好，\n\n今日文章已生成：{{ $json.result.file }}\n\n主题：{{ $json.result.topic }}\n字数：{{ $json.result.word_count }}\n\n请查看飞书文档或本地文件。",
+        "options": {}
+      },
+      "id": "gmail-notify",
+      "name": "Gmail 邮件通知",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 1,
+      "position": [440, 0],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gmail-account",
+          "name": "Gmail Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://open.feishu.cn/open-apis/bot/v2/hook/YOUR_WEBHOOK",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "msg_type",
+              "value": "text"
+            },
+            {
+              "name": "content",
+              "value": "={{ JSON.stringify({ text: \"📝 文章已生成：\\n\" + $json.result.file }) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "feishu-notify",
+      "name": "飞书通知",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [660, 0]
+    }
+  ],
+  "connections": {
+    "每日定时触发": {
+      "main": [
+        [
+          {
+            "node": "调用 OpenClaw 写作",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "调用 OpenClaw 写作": {
+      "main": [
+        [
+          {
+            "node": "Gmail 邮件通知",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail 邮件通知": {
+      "main": [
+        [
+          {
+            "node": "飞书通知",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

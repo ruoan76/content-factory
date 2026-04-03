@@ -1,0 +1,135 @@
+{
+  "name": "OpenClaw 写作工作流",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "每日定时触发",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:5679/webhook",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "skill",
+              "value": "article-writer"
+            },
+            {
+              "name": "topic",
+              "value": "每日自动文章"
+            },
+            {
+              "name": "style",
+              "value": "technical"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "http-request",
+      "name": "调用 OpenClaw 写作",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "topic",
+              "value": "={{ $json.topic }}"
+            },
+            {
+              "name": "style",
+              "value": "technical"
+            }
+          ]
+        }
+      },
+      "id": "set-params",
+      "name": "设置写作参数",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://open.feishu.cn/open-apis/bot/v2/hook/YOUR_WEBHOOK",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "msg_type",
+              "value": "text"
+            },
+            {
+              "name": "content",
+              "value": "={{ JSON.stringify({ text: \"📝 文章已生成：\\n\" + $json.article }) }}"
+            }
+          ]
+        }
+      },
+      "id": "feishu-notify",
+      "name": "飞书通知",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [660, 0]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "每日定时触发": {
+      "main": [
+        [
+          {
+            "node": "调用 OpenClaw 写作",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "调用 OpenClaw 写作": {
+      "main": [
+        [
+          {
+            "node": "设置写作参数",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "设置写作参数": {
+      "main": [
+        [
+          {
+            "node": "飞书通知",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
