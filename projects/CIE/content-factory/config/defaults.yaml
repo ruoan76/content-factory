@@ -1,0 +1,83 @@
+# 非敏感默认参数；可被 runs/<id>/run.yaml 覆盖。
+# 密钥与私有来源见 sources.local.yaml（勿提交仓库）。
+
+lang: "zh-CN"
+max_themes: 8
+target_pages: 12
+target_video_length_sec: 180
+
+timing_mode: "audio_master" # audio_master | fixed_slide
+executor_mode: "model_only" # strict mode: model_only only
+
+qc_profile: "standard" # minimal | standard | strict
+qc_fail_on_warn: false
+
+# 单次 run 资源上限（防刷爆；与红灯「新开付费」区分：此处为已授权通道下的上限）
+max_search_calls_per_run: 100
+max_llm_tokens_per_run: 200000
+max_tts_chars_per_run: 50000
+
+# 主题 theme.rank（示例阈值，与 skills/theme.rank/SKILL.md 对齐后使用）
+theme_risk_block_above: 0.85
+
+# 异步沟通（路径可被 run.yaml 覆盖）
+async_comms_global: "docs/异步沟通.md"
+
+# 默认 TTS 策略：优先使用本地声音克隆（你的参考音色），仅在不可用时回退系统 say。
+tts:
+  provider: "mlx_customvoice" # mlx_customvoice | system_say | elevenlabs
+  fallback_provider: "system_say"
+  mlx_customvoice:
+    model: "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16"
+    ref_audio: "assets/voices/system/reference.m4a"
+    ref_text_file: "assets/voices/system/reference_transcript.txt"
+    lang: "chinese"
+    temperature: 0.45
+    repetition_penalty: 1.3
+    top_k: 20
+    top_p: 0.85
+    chunk_max_chars: 40
+
+# 默认渲染与素材策略（可被 run.yaml 覆盖）
+render:
+  animation_profile: "light"
+  visual:
+    min_image_coverage_ratio: 0.70
+    max_no_visual_slide_ratio: 0.15
+    min_layout_diversity_score: 0.60
+    semantic_thresholds:
+      diagram: 0.70
+      data_viz: 0.70
+      product_mock: 0.62
+      metaphor: 0.50
+      portrait_scene: 0.45
+  image_gen:
+    # 当前首选 Cursor 内置 GenerateImage / opencode 模型；ComfyUI 留作未来升级通道
+    engine: "cursor"  # cursor | comfyui | api（未来可选）
+    fallback_engine: null
+  assets:
+    candidate_count: 2
+    timeout_sec_per_slide: 25
+    preferred_sources: ["generated", "stock", "internal"]
+    block_if_unlicensed: true
+    allow_placeholder_with_warn: true
+
+# 视频合成参数（可被 run.yaml 覆盖）
+video:
+  fps: 30
+  target_resolution: "1920x1080"
+  audio_bitrate: "192k"
+  aspect_ratio: "16:9"
+  ken_burns:
+    zoom_in_rate: 0.0003
+    zoom_out_rate: 0.0003
+    zoom_max: 1.15
+    zoom_min: 1.0
+    pan_offset_px: 60
+    pan_duration_ratio: 0.5
+  subtitles:
+    mode: "verbatim" # verbatim(与voiceover同源) | existing(沿用已有captions.srt)
+    prefer_embed: true
+    fallback_external: true
+  max_compose_retries: 3
+  scene_fallback_to_static: true
