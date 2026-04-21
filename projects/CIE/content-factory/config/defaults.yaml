@@ -11,6 +11,9 @@ executor_mode: "model_only" # strict mode: model_only only
 
 qc_profile: "standard" # minimal | standard | strict
 qc_fail_on_warn: false
+qa:
+  video:
+    strict_allowed_render_source_profiles: ["deck_pages"]
 
 # 单次 run 资源上限（防刷爆；与红灯「新开付费」区分：此处为已授权通道下的上限）
 max_search_calls_per_run: 100
@@ -28,6 +31,7 @@ tts:
   provider: "mlx_customvoice" # mlx_customvoice | system_say | elevenlabs
   fallback_provider: "system_say"
   mlx_customvoice:
+    # 与 tools/tts/batch_generate.TTS_CLONE_MODEL 一致（批量克隆脚本不读此处覆盖 model）
     model: "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16"
     ref_audio: "assets/voices/system/reference.m4a"
     ref_text_file: "assets/voices/system/reference_transcript.txt"
@@ -52,9 +56,36 @@ render:
       metaphor: 0.50
       portrait_scene: 0.45
   image_gen:
-    # 当前首选 Cursor 内置 GenerateImage / opencode 模型；ComfyUI 留作未来升级通道
+    # 全局编排默认引擎（供 orchestrator 选择）；tools/image/batch_generate.py 固定走 ComfyUI 通道。
     engine: "cursor"  # cursor | comfyui | api（未来可选）
     fallback_engine: null
+    style_profile: "visual_assets"
+    # 文字策略：in_image_print=提示词偏向图内清晰印刷体（黑体/高对比/少字数）；overlay_only=不在图内生字，叠到 PPT/剪辑
+    typography: in_image_print # overlay_only | in_image_print
+    # ComfyUI Qwen-Image：豆包等云端常为全精度/不同推理栈；本地 fp8 在过高分辨率 + 超长提示下易糊。
+    # 【2026-04-15 优化】提高分辨率、步数、CFG 以改善文字准确性
+    # 优化策略：
+    # 1. 分辨率提升至 1920x1080（Full HD），确保文字清晰
+    # 2. 步数从 36 提升到 50，增强细节
+    # 3. CFG 从 5.5 提升到 7.5，增强提示词遵循（特别是文字）
+    # 4. 强化负面提示词，明确禁止乱码、伪字、缺笔
+    comfyui:
+      width: 1920  # 【优化】从 1344 提升到 1920
+      height: 1080  # 【优化】从 768 提升到 1080
+      steps: 50  # 【优化】从 36 提升到 50
+      cfg: 7.5  # 【优化】从 5.5 提升到 7.5（增强文字遵循）
+      sampler_name: euler
+      scheduler: normal
+      max_positive_chars: 960
+      max_positive_chars_typography: 1100
+      negative_prompt: "text, watermark, logo, blurry, bad quality, low resolution, deformed, ugly"
+      negative_prompt_typography: "watermark, logo, blurry illegible text, gibberish characters, random letters, melted strokes, distorted typography, handwriting, calligraphy brush, smeared ink, low resolution, deformed, ugly, jpeg artifacts, broken radicals, missing strokes, fake chinese characters, unreadable text, garbled text, wrong characters, incomplete radicals, merged characters, overlapping text"
+  # 图像提示词语境融合（默认开启，支持 slide + storyboard + camera 字段）
+  image_prompt_context:
+    enabled: true
+    max_voiceover_chars: 220
+    dump_prompts: true
+    auto_prepare_camera_template: false
   assets:
     candidate_count: 2
     timeout_sec_per_slide: 25
@@ -63,8 +94,11 @@ render:
     allow_placeholder_with_warn: true
 
 # 视频合成参数（可被 run.yaml 覆盖）
+# output_mode: pc | mobile | both — 与 profiles.*.enabled 共同决定实际产出
 video:
+  output_mode: "pc" # pc | mobile | both
   fps: 30
+  # 兼容旧配置：未写 profiles 时仍使用下列标量
   target_resolution: "1920x1080"
   audio_bitrate: "192k"
   aspect_ratio: "16:9"
@@ -81,3 +115,42 @@ video:
     fallback_external: true
   max_compose_retries: 3
   scene_fallback_to_static: true
+  profiles:
+    pc:
+      enabled: true
+      resolution: "1920x1080"
+      aspect_ratio: "16:9"
+      audio_bitrate: "192k"
+      output_file: "video/final_output.mp4"
+      captions_file: "video/captions.srt"
+      subtitles:
+        burn_margin_v: 36
+        burn_font_size: 0 # 0 表示使用 libass 默认
+    mobile:
+      enabled: true
+      resolution: "1080x1920"
+      aspect_ratio: "9:16"
+      audio_bitrate: "160k"
+      output_file: "video/final_output_mobile.mp4"
+      captions_file: "video/captions_mobile.srt"
+      subtitles:
+        burn_margin_v: 120
+        burn_font_size: 48
+
+# 口播 / 字幕策略（G/H 透传；mobile_compact 时模型可生成更短 on-screen 文案）
+speaker_script:
+  mobile_compact: false # true 时优先短句（可选，由生成阶段读取）
+
+  # --- G 阶段「模型驱动」：`tools/video/generate_speaker_script.py` ---
+  # Cursor 侧：与本机 Cursor CLI `agent` 使用同一套订阅模型（非 OpenAI HTTP）。
+  #   文档：https://cursor.com/docs/cli/overview · `agent -p --print` · `--model` · `agent models`
+  #   认证：环境变量 CURSOR_API_KEY，或先执行 `agent login`（与编辑器账号一致）。
+  # OpenAI 兼容：脚本直接调 Chat Completions HTTP（与 Cursor 无关）。
+  #   认证：OPENAI_API_KEY；可选 OPENAI_BASE_URL（默认 https://api.openai.com/v1）。
+  llm_provider: openai_compatible # cursor_agent_cli | openai_compatible
+
+  # Cursor CLI：`agent -p --model <cursor_agent_model>`，名称须与本机 `agent models` 一致（随 Cursor 版本变化）。
+  cursor_agent_model: "gpt-5.2"
+
+  # OpenAI 兼容 API（llm_provider=openai_compatible 时使用）
+  llm_model: "gpt-4o-mini"
