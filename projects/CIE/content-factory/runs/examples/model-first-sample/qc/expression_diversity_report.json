@@ -1,0 +1,42 @@
+{
+  "stage": "E",
+  "check": "expression_diversity",
+  "profile": "strict",
+  "generated_at": "2026-04-10T10:13:22+0800",
+  "version": 1,
+  "pattern_distribution": {
+    "greeting": 1,
+    "page_ref": 1,
+    "other": 9,
+    "statement": 1
+  },
+  "opening_signature_counts": {
+    "各位好，本样板run演示企业软件产品解读类dec": 1,
+    "本讲面向采购与业务负责人，目标是让你能复述产品价": 1,
+    "一句话定位要可验证：说清楚品类、服务对象与可量化": 1,
+    "核心用户分决策、管理、一线三类，每类给一个高频场": 1,
+    "能力模块按体验、业务、集成分层，标出与现有系统的": 1,
+    "差异化从交付周期、集成深度、合规认证展开，每条都": 1,
+    "实施路径写清试点范围、里程碑和验收标准，并提示变": 1,
+    "安全与权限覆盖身份角色、审计日志、加密与密钥；": 1,
+    "采购形态举订阅、按量或混合之一即可，同时点出实施": 1,
+    "案例用行业加规模区间加解决的问题，指标用区间匿名": 1,
+    "风险与合规提醒数据出境、个人信息与行业监管；": 1,
+    "收尾给两周内三件事：对齐场景、安排概念验证、拉通": 1
+  },
+  "forbidden_hits": [],
+  "metrics": {
+    "scene_count": 12,
+    "non_empty_voiceover": 12,
+    "unique_opening_patterns": 4,
+    "max_pattern_share": 0.75,
+    "max_signature_repeat": 1,
+    "forbidden_occurrences": 0
+  },
+  "warnings": [
+    "expression_diversity: dominant opening pattern covers 75% of scenes (>50% threshold)"
+  ],
+  "blocking": [
+    "expression_diversity: dominant opening pattern covers 75% of scenes (>50% threshold)"
+  ]
+}

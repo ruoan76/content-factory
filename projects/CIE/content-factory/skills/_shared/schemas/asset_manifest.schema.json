@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://content-factory.local/schema/asset_manifest.json",
+  "title": "Asset Manifest",
+  "type": "object",
+  "required": ["run_id", "generated_at", "assets"],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "minLength": 1 },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "asset_id",
+          "path",
+          "source",
+          "license",
+          "used_by_slide",
+          "retrieval_method",
+          "proof_hash"
+        ],
+        "properties": {
+          "asset_id": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 },
+          "source_url": { "type": ["string", "null"] },
+          "license": { "type": "string", "minLength": 1 },
+          "usage_scope": { "type": "string" },
+          "used_by_slide": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "retrieval_method": {
+            "type": "string",
+            "enum": [
+              "stock",
+              "generated",
+              "internal",
+              "screenshot",
+              "placeholder",
+              "pillow_slide_card",
+              "placeholder_color"
+            ]
+          },
+          "model_name": { "type": ["string", "null"] },
+          "prompt_hash": { "type": ["string", "null"] },
+          "seed": { "type": ["integer", "string", "null"] },
+          "proof_hash": { "type": "string", "minLength": 1 },
+          "output_profile": {
+            "type": "string",
+            "enum": ["pc", "mobile"],
+            "description": "素材对应输出版本；缺省时视为 pc（与 slide_NN.png 约定兼容）。"
+          },
+          "render_source_profile": {
+            "type": "string",
+            "enum": ["deck_pages", "visual_assets", "placeholder"],
+            "description": "画面真源分类：真实页渲染/视觉资产/占位。strict F 质检可据此阻断。"
+          },
+          "slide_number": { "type": "integer", "minimum": 1 },
+          "width": { "type": "integer" },
+          "height": { "type": "integer" },
+          "aspect_ratio": { "type": "string" }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": { "retrieval_method": { "const": "generated" } },
+              "required": ["retrieval_method"]
+            },
+            "then": {
+              "required": ["model_name", "prompt_hash", "seed", "proof_hash"]
+            }
+          },
+          {
+            "if": {
+              "properties": { "retrieval_method": { "const": "stock" } },
+              "required": ["retrieval_method"]
+            },
+            "then": {
+              "required": ["source_url", "license"]
+            }
+          }
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,43 @@
+{
+  "stage": "D",
+  "status": "success",
+  "run_id": "example-model-first",
+  "generated_at": "2026-04-07T14:10:00Z",
+  "input": {
+    "slides_path": "runs/examples/model-first-sample/decks/slides.json",
+    "asset_manifest_path": "runs/examples/model-first-sample/assets/asset_manifest.json",
+    "deck_hash": "sample_deck_hash",
+    "render_signature": "sample_render_signature"
+  },
+  "engine": {
+    "renderer": "pptxgenjs",
+    "fallback_renderer": "marp",
+    "renderer_version": "1.0.0",
+    "template_version": "v1.0.0",
+    "ir_version": "v1.0.0"
+  },
+  "outputs": {
+    "pptx": {
+      "path": "runs/examples/model-first-sample/decks/deck.pptx",
+      "sha256": "sample_sha256_pptx",
+      "page_count": 12
+    },
+    "pdf": {
+      "path": "runs/examples/model-first-sample/decks/deck.pdf",
+      "sha256": "sample_sha256_pdf",
+      "page_count": 12
+    }
+  },
+  "metrics": {
+    "render_ms": 2480,
+    "retry_count": 0,
+    "used_fallback": false
+  },
+  "warnings": [],
+  "events": [
+    "validate_input_ok",
+    "build_ir_ok",
+    "render_pptx_ok",
+    "render_pdf_ok"
+  ]
+}

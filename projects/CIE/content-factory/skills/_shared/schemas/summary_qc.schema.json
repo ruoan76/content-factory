@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QC Summary",
+  "type": "object",
+  "required": ["run_id", "generated_at", "overall_passed", "stages"],
+  "properties": {
+    "run_id": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "overall_passed": { "type": "boolean" },
+    "stages": {
+      "type": "object",
+      "properties": {
+        "A": { "$ref": "./qc_report.schema.json" },
+        "B": { "$ref": "./qc_report.schema.json" },
+        "C": { "$ref": "./qc_report.schema.json" },
+        "D": { "$ref": "./qc_report.schema.json" },
+        "E": { "$ref": "./qc_report.schema.json" },
+        "F": { "$ref": "./qc_report.schema.json" },
+        "G": { "$ref": "./qc_report.schema.json" },
+        "H": { "$ref": "./qc_report.schema.json" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

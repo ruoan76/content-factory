@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Startup Confirmation Card",
+  "type": "object",
+  "required": [
+    "run_id",
+    "任务意图",
+    "目标受众",
+    "主题范围(domain)",
+    "语言(lang)",
+    "内容风格",
+    "受众分层",
+    "表达密度",
+    "文章目标篇幅",
+    "视频目标时长秒",
+    "PPT页数目标",
+    "证据强度",
+    "发布语气",
+    "目标页数",
+    "发布约束",
+    "红灯预算边界",
+    "当前阶段",
+    "下一阶段触发口令",
+    "红灯阻塞阶段",
+    "gate_state",
+    "token_matched",
+    "next_stage_allowed"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "任务意图": {
+      "type": "string",
+      "minLength": 1
+    },
+    "目标受众": {
+      "type": "string",
+      "minLength": 1
+    },
+    "主题范围(domain)": {
+      "type": "string",
+      "minLength": 1
+    },
+    "语言(lang)": {
+      "type": "string",
+      "minLength": 1
+    },
+    "内容风格": {
+      "type": "string",
+      "enum": [
+        "解释型",
+        "研判型",
+        "评论型"
+      ]
+    },
+    "受众分层": {
+      "type": "string",
+      "enum": [
+        "大众",
+        "职场管理者",
+        "行业从业者"
+      ]
+    },
+    "表达密度": {
+      "type": "string",
+      "enum": [
+        "轻量",
+        "标准",
+        "高密度"
+      ]
+    },
+    "文章目标篇幅": {
+      "type": "string",
+      "enum": [
+        "1200-2000",
+        "3000-5000",
+        "8000-12000",
+        "20000-30000"
+      ]
+    },
+    "视频目标时长秒": {
+      "type": "string",
+      "enum": [
+        "<=60s",
+        "180s",
+        "300s",
+        ">=600s"
+      ]
+    },
+    "PPT页数目标": {
+      "type": "string",
+      "description": "幻灯片页数（正整数）；与「目标页数」通常一致",
+      "pattern": "^[1-9]\\d{0,3}$"
+    },
+    "证据强度": {
+      "type": "string",
+      "enum": [
+        "基础",
+        "严格",
+        "研究级"
+      ]
+    },
+    "发布语气": {
+      "type": "string",
+      "enum": [
+        "内部沟通",
+        "对外中性",
+        "对外观点型"
+      ]
+    },
+    "目标页数": {
+      "type": "string",
+      "description": "幻灯片页数（正整数），与 decks/slides.json 一致",
+      "pattern": "^[1-9]\\d{0,3}$"
+    },
+    "目标视频时长秒": {
+      "type": "string",
+      "description": "兼容字段，建议优先使用 视频目标时长秒",
+      "enum": [
+        "60",
+        "180",
+        "300",
+        "600",
+        "3600"
+      ]
+    },
+    "发布约束": {
+      "type": "string",
+      "minLength": 1
+    },
+    "红灯预算边界": {
+      "type": "string",
+      "minLength": 1
+    },
+    "当前阶段": {
+      "type": "string",
+      "enum": [
+        "A前置门",
+        "A",
+        "B",
+        "C",
+        "D",
+        "G",
+        "E",
+        "F",
+        "H"
+      ]
+    },
+    "下一阶段触发口令": {
+      "type": "string",
+      "minLength": 1
+    },
+    "本次推进口令": {
+      "type": "string",
+      "minLength": 1
+    },
+    "红灯阻塞阶段": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gate_state": {
+      "type": "string",
+      "enum": [
+        "pending_confirmation",
+        "ready_to_enter_A",
+        "running",
+        "blocked"
+      ]
+    },
+    "token_matched": {
+      "type": "string",
+      "enum": [
+        "true",
+        "false"
+      ]
+    },
+    "next_stage_allowed": {
+      "type": "string",
+      "enum": [
+        "true",
+        "false"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

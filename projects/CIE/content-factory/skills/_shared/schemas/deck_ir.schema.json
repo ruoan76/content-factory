@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://content-factory.local/schema/deck_ir.json",
+  "title": "Deck Render IR",
+  "type": "object",
+  "required": [
+    "ir_version",
+    "deck_id",
+    "deck_hash",
+    "template_version",
+    "renderer_version",
+    "render_signature",
+    "page",
+    "slides"
+  ],
+  "properties": {
+    "ir_version": { "type": "string", "pattern": "^v[0-9]+(\\.[0-9]+){0,2}$" },
+    "deck_id": { "type": "string", "minLength": 1 },
+    "deck_hash": { "type": "string", "minLength": 1 },
+    "template_version": { "type": "string", "minLength": 1 },
+    "renderer_version": { "type": "string", "minLength": 1 },
+    "render_signature": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "object",
+      "required": ["slides_path"],
+      "properties": {
+        "slides_path": { "type": "string", "minLength": 1 },
+        "asset_manifest_path": { "type": ["string", "null"] },
+        "brand_path": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "page": {
+      "type": "object",
+      "required": ["width", "height", "unit"],
+      "properties": {
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "type": "string", "enum": ["pt", "px", "in"] }
+      },
+      "additionalProperties": false
+    },
+    "theme": {
+      "type": "object",
+      "properties": {
+        "primary_color": { "type": "string" },
+        "secondary_color": { "type": "string" },
+        "font_family": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["slide_id", "layout", "elements"],
+        "properties": {
+          "slide_id": { "type": "string", "minLength": 1 },
+          "layout": {
+            "type": "string",
+            "enum": ["cover", "agenda", "content", "comparison", "summary", "custom"]
+          },
+          "visual_type": {
+            "type": "string",
+            "enum": ["diagram", "metaphor", "product_mock", "data_viz", "portrait_scene"]
+          },
+          "image_brief": { "type": "string" },
+          "shot_type": { "type": "string", "enum": ["wide", "medium", "close"] },
+          "style_profile": { "type": "string" },
+          "notes": { "type": "string" },
+          "elements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type", "box"],
+              "properties": {
+                "type": { "type": "string", "enum": ["title", "bullet_list", "text", "image", "shape"] },
+                "box": {
+                  "type": "object",
+                  "required": ["x", "y", "w", "h"],
+                  "properties": {
+                    "x": { "type": "number" },
+                    "y": { "type": "number" },
+                    "w": { "type": "number", "exclusiveMinimum": 0 },
+                    "h": { "type": "number", "exclusiveMinimum": 0 }
+                  },
+                  "additionalProperties": false
+                },
+                "text": { "type": ["string", "null"] },
+                "lines": { "type": "array", "items": { "type": "string" } },
+                "asset_ref": { "type": ["string", "null"] },
+                "asset_meta": {
+                  "type": "object",
+                  "properties": {
+                    "asset_id": { "type": "string" },
+                    "retrieval_method": { "type": "string", "enum": ["stock", "generated", "internal", "placeholder"] },
+                    "model_name": { "type": ["string", "null"] },
+                    "prompt_hash": { "type": ["string", "null"] },
+                    "seed": { "type": ["integer", "string", "null"] }
+                  },
+                  "additionalProperties": true
+                },
+                "style": { "type": "object", "additionalProperties": true }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

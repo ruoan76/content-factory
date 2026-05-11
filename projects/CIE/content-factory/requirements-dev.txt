@@ -1,0 +1,2 @@
+# 可选开发依赖：根目录 tests/ 下 pytest 用例（不装则无法用 pytest 跑这些测试）。
+pytest>=8.0,<9

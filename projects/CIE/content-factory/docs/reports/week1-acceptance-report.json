@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-04-29T21:29:47+0800",
+  "total_runs": 3,
+  "f_pass_rate": 0.6667,
+  "first_pass_publishable_rate": 0.6667,
+  "worst_delivery_risk": "medium",
+  "avg_visual_quality_score": 0.2519,
+  "worst_visual_quality_risk": "low",
+  "missing_visual_report_count": 2,
+  "require_visual_report": true,
+  "runs": [
+    {
+      "validation": {
+        "command": "python3 tools/qa_gate.py --run-dir /Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/2026-04-29_uae-opec-exit-macro-strategy-whitepaper --stage ALL --f-mode validate",
+        "exit_code": 0,
+        "stdout_tail": "md\",\n      \"details\": {\n        \"total_scenes\": 18,\n        \"format\": \"standard\"\n      }\n    },\n    {\n      \"name\": \"qa.content_integrity.g\",\n      \"passed\": true,\n      \"report\": \"/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/2026-04-29_uae-opec-exit-macro-strategy-whitepaper/qc/G_integrity_report.json\",\n      \"details\": {\n        \"artifact\": \"/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/2026-04-29_uae-opec-exit-macro-strategy-whitepaper/decks/speaker_script.md\",\n        \"profile\": \"script\"\n      }\n    },\n    {\n      \"name\": \"qa.subtitle_alignment\",\n      \"passed\": true,\n      \"report\": \"/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/2026-04-29_uae-opec-exit-macro-strategy-whitepaper/qc/H_report.json\",\n      \"details\": {\n        \"video_manifest\": \"/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/2026-04-29_uae-opec-exit-macro-strategy-whitepaper/video/video_manifest.json\",\n        \"captions\": \"/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/2026-04-29_uae-opec-exit-macro-strategy-whitepaper/video/captions.srt\"\n      }\n    }\n  ],\n  \"failed_profiles\": [],\n  \"passed\": true\n}\n",
+        "stderr_tail": "",
+        "qa_payload": {}
+      },
+      "summary": {
+        "run_id": "2026-04-29_uae-opec-exit-macro-strategy-whitepaper",
+        "run_dir": "/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/2026-04-29_uae-opec-exit-macro-strategy-whitepaper",
+        "qa_all_passed": null,
+        "f_passed": true,
+        "publishable": true,
+        "delivery_risk_level": "medium",
+        "primary_issue": "visual consistency: asset_manifest missing",
+        "warnings": [
+          "visual consistency: asset_manifest missing"
+        ],
+        "visual_quality_score": 0.7556,
+        "visual_quality_risk_level": "low",
+        "visual_quality_warnings": [],
+        "missing_visual_report": false
+      }
+    },
+    {
+      "validation": {
+        "command": "python3 tools/qa_gate.py --run-dir /Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/2026-04-29_uae-opec-exit-trend-analysis --stage ALL --f-mode validate",
+        "exit_code": 1,
+        "stdout_tail": "exit-trend-analysis/decks/speaker_script.md\",\n      \"details\": {\n        \"total_scenes\": 12,\n        \"format\": \"standard\"\n      }\n    },\n    {\n      \"name\": \"qa.content_integrity.g\",\n      \"passed\": true,\n      \"report\": \"/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/2026-04-29_uae-opec-exit-trend-analysis/qc/G_integrity_report.json\",\n      \"details\": {\n        \"artifact\": \"/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/2026-04-29_uae-opec-exit-trend-analysis/decks/speaker_script.md\",\n        \"profile\": \"script\"\n      }\n    },\n    {\n      \"name\": \"qa.subtitle_alignment\",\n      \"passed\": false,\n      \"report\": \"/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/2026-04-29_uae-opec-exit-trend-analysis/qc/H_report.json\",\n      \"details\": {\n        \"video_manifest\": \"/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/2026-04-29_uae-opec-exit-trend-analysis/video/video_manifest.json\",\n        \"captions\": \"/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/2026-04-29_uae-opec-exit-trend-analysis/video/captions.srt\"\n      }\n    }\n  ],\n  \"failed_profiles\": [\n    \"pc\"\n  ],\n  \"passed\": false\n}\n",
+        "stderr_tail": "",
+        "qa_payload": {}
+      },
+      "summary": {
+        "run_id": "2026-04-29_uae-opec-exit-trend-analysis",
+        "run_dir": "/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/2026-04-29_uae-opec-exit-trend-analysis",
+        "qa_all_passed": null,
+        "f_passed": false,
+        "publishable": true,
+        "delivery_risk_level": "medium",
+        "primary_issue": "pc: file missing: /Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/2026-04-29_uae-opec-exit-trend-analysis/video/final_output.mp4",
+        "warnings": [
+          "visual consistency skipped: storyboard missing",
+          "publishability: frame luma sampling unavailable"
+        ],
+        "visual_quality_score": 0.0,
+        "visual_quality_risk_level": "missing",
+        "visual_quality_warnings": [
+          "visual quality report missing"
+        ],
+        "missing_visual_report": true
+      }
+    },
+    {
+      "validation": {
+        "command": "python3 tools/qa_gate.py --run-dir /Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/demo_run --stage ALL --f-mode validate",
+        "exit_code": 1,
+        "stdout_tail": "derer mismatch\"\n      }\n    },\n    {\n      \"name\": \"qa.speaker_script\",\n      \"passed\": true,\n      \"report\": \"/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/demo_run/decks/speaker_script.md\",\n      \"details\": {\n        \"total_scenes\": 8,\n        \"format\": \"standard\"\n      }\n    },\n    {\n      \"name\": \"qa.content_integrity.g\",\n      \"passed\": true,\n      \"report\": \"/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/demo_run/qc/G_integrity_report.json\",\n      \"details\": {\n        \"artifact\": \"/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/demo_run/decks/speaker_script.md\",\n        \"profile\": \"script\"\n      }\n    },\n    {\n      \"name\": \"qa.subtitle_alignment\",\n      \"passed\": true,\n      \"report\": \"/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/demo_run/qc/H_report.json\",\n      \"details\": {\n        \"video_manifest\": \"/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/demo_run/video/video_manifest.json\",\n        \"captions\": \"/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/demo_run/video/captions.srt\"\n      }\n    }\n  ],\n  \"failed_profiles\": [],\n  \"passed\": false\n}\n",
+        "stderr_tail": "",
+        "qa_payload": {}
+      },
+      "summary": {
+        "run_id": "demo_run",
+        "run_dir": "/Users/tianfch/.openclaw/workspace/projects/CIE/content-factory/runs/demo_run",
+        "qa_all_passed": null,
+        "f_passed": true,
+        "publishable": false,
+        "delivery_risk_level": "medium",
+        "primary_issue": "renderer mismatch",
+        "warnings": [
+          "publishability: renderer mismatch (expected=compose, actual=hyperframes)"
+        ],
+        "visual_quality_score": 0.0,
+        "visual_quality_risk_level": "missing",
+        "visual_quality_warnings": [
+          "visual quality report missing"
+        ],
+        "missing_visual_report": true
+      }
+    }
+  ]
+}

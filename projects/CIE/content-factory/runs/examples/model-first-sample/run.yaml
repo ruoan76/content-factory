@@ -1,0 +1,24 @@
+run_id: "example-model-first"
+domain: "企业软件产品解读"
+lang: "zh-CN"
+max_themes: 5
+target_pages: 12
+target_video_length_sec: 180
+timing_mode: "audio_master"
+qc_profile: "standard"
+qc_fail_on_warn: false
+qc_skip_stages: []
+executor_mode: "model_only"
+async_comms_global: "docs/异步沟通.md"
+async_comms_run: "runs/examples/model-first-sample/异步沟通.md"
+force_from: null
+render:
+  formats: ["pptx", "pdf"]
+  images: false
+  renderer: "pptxgenjs"
+  fallback_renderer: "marp"
+  strict_pdf: false
+  max_retry: 3
+  density:
+    max_bullets_per_slide: 5
+    max_chars_per_bullet: 60

@@ -1,0 +1,452 @@
+{
+  "deck_id": "EXAMPLE_MF_001",
+  "article_ref": "article-example-mf",
+  "theme_ref": "THM_EXAMPLE_MF",
+  "title": "企业软件产品解读（样板 run）",
+  "target_pages": 12,
+  "actual_pages": 12,
+  "animation_profile": "light",
+  "slides": [
+    {
+      "slide_id": "slide-01",
+      "slide_number": 1,
+      "title": "企业软件产品解读",
+      "bullets": [],
+      "speaker_notes": "样例第1页：封面；与「企业软件产品解读」主线一致。",
+      "visual_hint": "metaphor",
+      "visual_type": "metaphor",
+      "image_brief": "企业风信息图：封面；蓝灰留白，无大段正文，无商标。",
+      "shot_type": "wide",
+      "must_include": [
+        "简洁图标",
+        "模块化布局",
+        "留白"
+      ],
+      "must_exclude": [
+        "段落大段文字",
+        "水印",
+        "低分辨率",
+        "杂乱排版",
+        "可辨认人脸特写"
+      ],
+      "style_profile": "enterprise-clean-v1",
+      "layout": "title_page",
+      "scene_type": "metaphor",
+      "camera": "pan",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ]
+    },
+    {
+      "slide_id": "slide-02",
+      "slide_number": 2,
+      "title": "本讲目标与听众",
+      "bullets": [
+        "面向采购与业务负责人，非纯开发手册",
+        "交付可复述的产品价值与边界",
+        "与后续 POC 讨论衔接"
+      ],
+      "speaker_notes": "样例第2页：目标；与「企业软件产品解读」主线一致。",
+      "visual_hint": "diagram",
+      "visual_type": "diagram",
+      "image_brief": "企业风信息图：目标；蓝灰留白，无大段正文，无商标。",
+      "shot_type": "medium",
+      "must_include": [
+        "简洁图标",
+        "模块化布局",
+        "留白"
+      ],
+      "must_exclude": [
+        "段落大段文字",
+        "水印",
+        "低分辨率",
+        "杂乱排版",
+        "可辨认人脸特写"
+      ],
+      "style_profile": "enterprise-clean-v1",
+      "layout": "title_bullets",
+      "scene_type": "diagram",
+      "camera": "static",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ]
+    },
+    {
+      "slide_id": "slide-03",
+      "slide_number": 3,
+      "title": "产品一句话定位",
+      "bullets": [
+        "用一句可验证的话描述品类与价值",
+        "避免空泛「平台」「智能」堆砌",
+        "与官网主标语可对齐"
+      ],
+      "speaker_notes": "样例第3页：定位；与「企业软件产品解读」主线一致。",
+      "visual_hint": "diagram",
+      "visual_type": "diagram",
+      "image_brief": "企业风信息图：定位；蓝灰留白，无大段正文，无商标。",
+      "shot_type": "medium",
+      "must_include": [
+        "简洁图标",
+        "模块化布局",
+        "留白"
+      ],
+      "must_exclude": [
+        "段落大段文字",
+        "水印",
+        "低分辨率",
+        "杂乱排版",
+        "可辨认人脸特写"
+      ],
+      "style_profile": "enterprise-clean-v1",
+      "layout": "title_bullets",
+      "scene_type": "diagram",
+      "camera": "zoom_out",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ]
+    },
+    {
+      "slide_id": "slide-04",
+      "slide_number": 4,
+      "title": "核心用户与典型场景",
+      "bullets": [
+        "三类用户：决策者、管理员、一线使用者",
+        "每类一条高频场景，不写虚构客户名",
+        "场景与功能模块可映射"
+      ],
+      "speaker_notes": "样例第4页：用户；与「企业软件产品解读」主线一致。",
+      "visual_hint": "diagram",
+      "visual_type": "diagram",
+      "image_brief": "企业风信息图：用户；蓝灰留白，无大段正文，无商标。",
+      "shot_type": "medium",
+      "must_include": [
+        "简洁图标",
+        "模块化布局",
+        "留白"
+      ],
+      "must_exclude": [
+        "段落大段文字",
+        "水印",
+        "低分辨率",
+        "杂乱排版",
+        "可辨认人脸特写"
+      ],
+      "style_profile": "enterprise-clean-v1",
+      "layout": "title_bullets",
+      "scene_type": "diagram",
+      "camera": "zoom_in",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ]
+    },
+    {
+      "slide_id": "slide-05",
+      "slide_number": 5,
+      "title": "能力模块总览",
+      "bullets": [
+        "模块分层：体验层、业务层、集成层",
+        "标出与现有系统对接面",
+        "标出数据驻留与审计相关能力"
+      ],
+      "speaker_notes": "样例第5页：架构；与「企业软件产品解读」主线一致。",
+      "visual_hint": "diagram",
+      "visual_type": "diagram",
+      "image_brief": "企业风信息图：架构；蓝灰留白，无大段正文，无商标。",
+      "shot_type": "wide",
+      "must_include": [
+        "简洁图标",
+        "模块化布局",
+        "留白"
+      ],
+      "must_exclude": [
+        "段落大段文字",
+        "水印",
+        "低分辨率",
+        "杂乱排版",
+        "可辨认人脸特写"
+      ],
+      "style_profile": "enterprise-clean-v1",
+      "layout": "icon_grid",
+      "scene_type": "diagram",
+      "camera": "pan",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ]
+    },
+    {
+      "slide_id": "slide-06",
+      "slide_number": 6,
+      "title": "差异化要点",
+      "bullets": [
+        "对比维度：交付周期、集成深度、合规认证",
+        "每条差异对应可演示证据",
+        "不贬低具体竞品公司名"
+      ],
+      "speaker_notes": "样例第6页：差异；与「企业软件产品解读」主线一致。",
+      "visual_hint": "diagram",
+      "visual_type": "diagram",
+      "image_brief": "企业风信息图：差异；蓝灰留白，无大段正文，无商标。",
+      "shot_type": "wide",
+      "must_include": [
+        "简洁图标",
+        "模块化布局",
+        "留白"
+      ],
+      "must_exclude": [
+        "段落大段文字",
+        "水印",
+        "低分辨率",
+        "杂乱排版",
+        "可辨认人脸特写"
+      ],
+      "style_profile": "enterprise-clean-v1",
+      "layout": "title_bullets",
+      "scene_type": "diagram",
+      "camera": "static",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ]
+    },
+    {
+      "slide_id": "slide-07",
+      "slide_number": 7,
+      "title": "实施与上线路径",
+      "bullets": [
+        "试点范围、里程碑、验收标准三列",
+        "强调变更窗口与培训",
+        "与甲方 PMO 节奏对齐"
+      ],
+      "speaker_notes": "样例第7页：实施；与「企业软件产品解读」主线一致。",
+      "visual_hint": "diagram",
+      "visual_type": "data_viz",
+      "image_brief": "企业风信息图：实施；蓝灰留白，无大段正文，无商标。",
+      "shot_type": "medium",
+      "must_include": [
+        "简洁图标",
+        "模块化布局",
+        "留白"
+      ],
+      "must_exclude": [
+        "段落大段文字",
+        "水印",
+        "低分辨率",
+        "杂乱排版",
+        "可辨认人脸特写"
+      ],
+      "style_profile": "enterprise-clean-v1",
+      "layout": "title_bullets",
+      "scene_type": "diagram",
+      "camera": "zoom_out",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ]
+    },
+    {
+      "slide_id": "slide-08",
+      "slide_number": 8,
+      "title": "集成、安全与权限",
+      "bullets": [
+        "身份、角色、审计日志、加密与密钥",
+        "私有化与 SaaS 形态差异一句",
+        "第三方接口与速率限制"
+      ],
+      "speaker_notes": "样例第8页：安全；与「企业软件产品解读」主线一致。",
+      "visual_hint": "diagram",
+      "visual_type": "diagram",
+      "image_brief": "企业风信息图：安全；蓝灰留白，无大段正文，无商标。",
+      "shot_type": "medium",
+      "must_include": [
+        "简洁图标",
+        "模块化布局",
+        "留白"
+      ],
+      "must_exclude": [
+        "段落大段文字",
+        "水印",
+        "低分辨率",
+        "杂乱排版",
+        "可辨认人脸特写"
+      ],
+      "style_profile": "enterprise-clean-v1",
+      "layout": "title_bullets",
+      "scene_type": "diagram",
+      "camera": "zoom_in",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ]
+    },
+    {
+      "slide_id": "slide-09",
+      "slide_number": 9,
+      "title": "采购与定价形态",
+      "bullets": [
+        "订阅、按量、混合模式择一示例",
+        "隐含成本：实施、培训、运维",
+        "合同附件与 SLA 提示"
+      ],
+      "speaker_notes": "样例第9页：商务；与「企业软件产品解读」主线一致。",
+      "visual_hint": "diagram",
+      "visual_type": "diagram",
+      "image_brief": "企业风信息图：商务；蓝灰留白，无大段正文，无商标。",
+      "shot_type": "medium",
+      "must_include": [
+        "简洁图标",
+        "模块化布局",
+        "留白"
+      ],
+      "must_exclude": [
+        "段落大段文字",
+        "水印",
+        "低分辨率",
+        "杂乱排版",
+        "可辨认人脸特写"
+      ],
+      "style_profile": "enterprise-clean-v1",
+      "layout": "title_bullets",
+      "scene_type": "diagram",
+      "camera": "pan",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ]
+    },
+    {
+      "slide_id": "slide-10",
+      "slide_number": 10,
+      "title": "参考案例结构",
+      "bullets": [
+        "行业 + 规模区间 + 解决的问题（匿名化）",
+        "量化指标用区间表述",
+        "复盘风险与规避"
+      ],
+      "speaker_notes": "样例第10页：案例；与「企业软件产品解读」主线一致。",
+      "visual_hint": "diagram",
+      "visual_type": "diagram",
+      "image_brief": "企业风信息图：案例；蓝灰留白，无大段正文，无商标。",
+      "shot_type": "medium",
+      "must_include": [
+        "简洁图标",
+        "模块化布局",
+        "留白"
+      ],
+      "must_exclude": [
+        "段落大段文字",
+        "水印",
+        "低分辨率",
+        "杂乱排版",
+        "可辨认人脸特写"
+      ],
+      "style_profile": "enterprise-clean-v1",
+      "layout": "title_bullets",
+      "scene_type": "diagram",
+      "camera": "static",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ]
+    },
+    {
+      "slide_id": "slide-11",
+      "slide_number": 11,
+      "title": "风险、合规与治理",
+      "bullets": [
+        "数据出境、个人信息、行业监管提示",
+        "模型或智能能力的人类终审",
+        "退出与迁移策略要点"
+      ],
+      "speaker_notes": "样例第11页：风险；与「企业软件产品解读」主线一致。",
+      "visual_hint": "diagram",
+      "visual_type": "diagram",
+      "image_brief": "企业风信息图：风险；蓝灰留白，无大段正文，无商标。",
+      "shot_type": "medium",
+      "must_include": [
+        "简洁图标",
+        "模块化布局",
+        "留白"
+      ],
+      "must_exclude": [
+        "段落大段文字",
+        "水印",
+        "低分辨率",
+        "杂乱排版",
+        "可辨认人脸特写"
+      ],
+      "style_profile": "enterprise-clean-v1",
+      "layout": "title_bullets",
+      "scene_type": "diagram",
+      "camera": "zoom_out",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ]
+    },
+    {
+      "slide_id": "slide-12",
+      "slide_number": 12,
+      "title": "建议的下一步",
+      "bullets": [
+        "两周内可做的三件事：对齐场景、POC、安全评审",
+        "指定责任角色而非具体人名",
+        "引用本 run 文章与 deck 作为附件"
+      ],
+      "speaker_notes": "样例第12页：行动；与「企业软件产品解读」主线一致。",
+      "visual_hint": "diagram",
+      "visual_type": "diagram",
+      "image_brief": "企业风信息图：行动；蓝灰留白，无大段正文，无商标。",
+      "shot_type": "medium",
+      "must_include": [
+        "简洁图标",
+        "模块化布局",
+        "留白"
+      ],
+      "must_exclude": [
+        "段落大段文字",
+        "水印",
+        "低分辨率",
+        "杂乱排版",
+        "可辨认人脸特写"
+      ],
+      "style_profile": "enterprise-clean-v1",
+      "layout": "title_bullets",
+      "scene_type": "diagram",
+      "camera": "zoom_in",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ]
+    }
+  ],
+  "deck_hash": "2dbe1213b509b3774e57bf65783842be38286c7ce9ea0d4e85a02d87f1426dc2"
+}

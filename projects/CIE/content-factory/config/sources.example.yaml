@@ -1,0 +1,48 @@
+# 热点采集来源配置示例
+# 复制此文件为 sources.local.yaml 并修改为实际配置
+# 注意：勿将含 API Key 的配置提交到版本库
+
+sources:
+  # Web 搜索（无需 API Key，使用浏览器或搜索引擎）
+  - type: web_search
+    query: "AI Agent enterprise governance 2026"
+    limit: 12
+    language: zh-CN
+  
+  # RSS 订阅源（无需 API Key）
+  - type: rss
+    url: "https://example.com/ai-news.xml"
+    limit: 8
+    days_back: 7
+  
+  # 手动种子话题（最低依赖，推荐作为 fallback）
+  - type: manual_seed
+    topics:
+      - "AI Agent 企业应用案例"
+      - "人机协作新模式"
+      - "岗位影响与能力迁移"
+      - "治理与审批网关"
+    limit: 10
+
+# 速率限制默认值（防止刷爆 API）
+rate_limits:
+  web_search:
+    requests_per_minute: 10
+    delay_between_requests_ms: 1000
+  rss:
+    requests_per_minute: 30
+    delay_between_requests_ms: 200
+
+# 热点去重规则
+deduplication:
+  # 基于 URL 去重（主键）
+  primary_key: url
+  # 基于标题相似度去重（可选）
+  title_similarity_threshold: 0.85
+
+# 输出配置
+output:
+  # 最小热点条数（降级时也必须满足）
+  min_hotspots: 3
+  # 目标热点条数
+  target_hotspots: 12

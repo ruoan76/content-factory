@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import errno
 import hashlib
+import os
 import json
 import re
 import shutil
@@ -82,6 +83,32 @@ def ffprobe_duration(path: Path) -> float:
     return float(out.stdout.strip())
 
 
+def extract_mean_volume_db(path: Path) -> float | None:
+    cp = run_cmd(
+        [
+            "ffmpeg",
+            "-v",
+            "info",
+            "-i",
+            str(path),
+            "-vn",
+            "-af",
+            "volumedetect",
+            "-f",
+            "null",
+            "-",
+        ]
+    )
+    text = f"{cp.stdout}\n{cp.stderr}"
+    m = re.search(r"mean_volume:\s*([-\d.]+)\s*dB", text)
+    if not m:
+        return None
+    try:
+        return float(m.group(1))
+    except ValueError:
+        return None
+
+
 def load_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -123,6 +150,27 @@ def load_merged_video_dict(run_dir: Path) -> dict[str, Any]:
             else:
                 v = {**v, **rv}
     return v
+
+
+def _resolve_audio_policy(run_dir: Path) -> tuple[float, bool]:
+    min_db = -45.0
+    allow_silent = False
+    if DEFAULTS_PATH.exists():
+        cfg = yaml.safe_load(DEFAULTS_PATH.read_text(encoding="utf-8")) or {}
+        qa_video = ((cfg.get("qa") or {}).get("video") or {})
+        video = (cfg.get("video") or {})
+        min_db = float(qa_video.get("min_mean_volume_db", min_db))
+        allow_silent = bool(video.get("allow_silent_audio_fallback", allow_silent))
+    run_cfg_path = run_dir / "run.yaml"
+    if run_cfg_path.exists():
+        run_cfg = yaml.safe_load(run_cfg_path.read_text(encoding="utf-8")) or {}
+        qa_video = ((run_cfg.get("qa") or {}).get("video") or {})
+        video = (run_cfg.get("video") or {})
+        if "min_mean_volume_db" in qa_video:
+            min_db = float(qa_video.get("min_mean_volume_db", min_db))
+        if "allow_silent_audio_fallback" in video:
+            allow_silent = bool(video.get("allow_silent_audio_fallback", allow_silent))
+    return min_db, allow_silent
 
 
 def resolve_active_profiles(v: dict[str, Any]) -> list[dict[str, Any]]:
@@ -326,13 +374,46 @@ def _scene_ref_to_number(slide_ref: Any) -> int | None:
         return None
 
 
+def _data_report_chart_paths_by_slide_id(run_dir: Path) -> dict[str, Path]:
+    """Map slide_id -> chart image path from assets/data_report/asset_manifest.json when file exists."""
+    mp = run_dir / "assets" / "data_report" / "asset_manifest.json"
+    if not mp.is_file():
+        return {}
+    try:
+        data = load_json(mp)
+    except Exception:
+        return {}
+    rows = data.get("slides")
+    if not isinstance(rows, list):
+        return {}
+    root = run_dir.resolve()
+    ok_suffix = {".png", ".jpg", ".jpeg", ".webp", ".svg"}
+    out: dict[str, Path] = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        sid = str(row.get("slide_id", "")).strip()
+        rel = str(row.get("chart", "")).strip()
+        if not sid or not rel:
+            continue
+        p = (run_dir / rel).resolve()
+        try:
+            p.relative_to(root)
+        except ValueError:
+            continue
+        if p.is_file() and p.suffix.lower() in ok_suffix:
+            out[sid] = p
+    return out
+
+
 def find_images(run_dir: Path, scenes: list[dict[str, Any]], profile_id: str = "pc") -> list[Path]:
     """Resolve scene images per output profile.
 
     Priority:
     1) asset_manifest by scene.slide_ref -> slide_id exact match
     2) asset_manifest by scene.slide_ref numeric suffix -> slide_number
-    3) fallback by scene index (legacy behavior)
+    3) data_report asset_manifest chart path by slide_id (existing file under run)
+    4) fallback by scene index (legacy behavior)
     """
     asset_manifest_path = run_dir / "assets" / "asset_manifest.json"
     images: list[Path] = []
@@ -370,6 +451,8 @@ def find_images(run_dir: Path, scenes: list[dict[str, Any]], profile_id: str = "
                 if sid:
                     by_id[sid] = img
 
+    dr_by_id = _data_report_chart_paths_by_slide_id(run_dir)
+
     for i, scene in enumerate(scenes, start=1):
         slide_ref = str(scene.get("slide_ref", "")).strip()
         ref_num = _scene_ref_to_number(slide_ref)
@@ -380,6 +463,8 @@ def find_images(run_dir: Path, scenes: list[dict[str, Any]], profile_id: str = "
                 images.append(by_num_mobile[ref_num])
             elif i in by_num_mobile:
                 images.append(by_num_mobile[i])
+            elif slide_ref and slide_ref in dr_by_id:
+                images.append(dr_by_id[slide_ref])
             else:
                 mob = run_dir / "assets" / "images" / f"slide_{i:02d}_mobile.png"
                 pc_fallback = run_dir / "assets" / "images" / f"slide_{i:02d}.png"
@@ -391,6 +476,8 @@ def find_images(run_dir: Path, scenes: list[dict[str, Any]], profile_id: str = "
                 images.append(by_num[ref_num])
             elif i in by_num:
                 images.append(by_num[i])
+            elif slide_ref and slide_ref in dr_by_id:
+                images.append(dr_by_id[slide_ref])
             else:
                 images.append(run_dir / "assets" / "images" / f"slide_{i:02d}.png")
     return images
@@ -423,7 +510,67 @@ def find_audio(run_dir: Path) -> dict[str, Any]:
         result["segments"] = sorted(seg_dir.glob("segment_*_000.wav"))
     if result["full"] is None and not result["segments"]:
         raise FileNotFoundError("No audio found")
+    min_db, allow_silent = _resolve_audio_policy(run_dir)
+    if result["full"] is not None:
+        mean_db = extract_mean_volume_db(result["full"])
+        if mean_db is not None and mean_db <= min_db and not allow_silent:
+            raise RuntimeError(
+                f"Detected silent narration audio ({mean_db:.1f}dB <= {min_db:.1f}dB). "
+                "Set video.allow_silent_audio_fallback=true in run.yaml only for demo runs."
+            )
     return result
+
+
+def _fmt_ts(ts: float | None) -> str | None:
+    if ts is None:
+        return None
+    return time.strftime("%Y-%m-%dT%H:%M:%S%z", time.localtime(ts))
+
+
+def detect_audio_provenance(run_dir: Path, audio: dict[str, Any]) -> dict[str, Any]:
+    """Build audio provenance payload for video_manifest."""
+    run_cfg_path = run_dir / "run.yaml"
+    configured_provider = None
+    if DEFAULTS_PATH.exists():
+        defaults_cfg = yaml.safe_load(DEFAULTS_PATH.read_text(encoding="utf-8")) or {}
+        configured_provider = ((defaults_cfg.get("tts") or {}).get("provider")) or configured_provider
+    if run_cfg_path.exists():
+        run_cfg = yaml.safe_load(run_cfg_path.read_text(encoding="utf-8")) or {}
+        configured_provider = ((run_cfg.get("tts") or {}).get("provider")) or configured_provider
+    configured_provider = str(configured_provider or "unknown")
+
+    audio_full = audio.get("full")
+    segments = [Path(p) for p in (audio.get("segments") or [])]
+    mlx_auto_dir = run_dir / "video" / "audio" / "mlx_auto"
+    mlx_wavs = sorted(mlx_auto_dir.glob("*.wav")) if mlx_auto_dir.exists() else []
+    is_mlx_audio = len(mlx_wavs) > 0
+
+    provider = "mlx_customvoice" if is_mlx_audio else "unknown_non_mlx"
+    pipeline = (
+        "tools/tts/batch_generate.py -> tools/audio/prepare_compose_audio.py -> tools/video/compose.py"
+        if is_mlx_audio
+        else "external_or_manual_audio -> tools/video/compose.py"
+    )
+    mtimes: list[float] = []
+    if audio_full and Path(audio_full).exists():
+        mtimes.append(Path(audio_full).stat().st_mtime)
+    mtimes.extend([p.stat().st_mtime for p in segments if p.exists()])
+    mtimes.extend([p.stat().st_mtime for p in mlx_wavs if p.exists()])
+    generated_at = _fmt_ts(max(mtimes)) if mtimes else None
+
+    speaker_script_path = run_dir / "decks" / "speaker_script.md"
+    speaker_script_mtime = _fmt_ts(speaker_script_path.stat().st_mtime) if speaker_script_path.exists() else None
+
+    return {
+        "audio_provider": provider,
+        "audio_pipeline": pipeline,
+        "audio_generated_at": generated_at,
+        "detected_audio_source": "mlx_auto" if is_mlx_audio else "non_mlx_or_manual",
+        "configured_tts_provider": configured_provider,
+        "speaker_script_mtime": speaker_script_mtime,
+        "uses_mlx_audio_segments": is_mlx_audio,
+        "mlx_segment_count": len(mlx_wavs),
+    }
 
 
 def compute_input_hash(
@@ -651,6 +798,9 @@ def quick_video_qc(video_path: Path, captions_path: Path | None, scene_count: in
 
 def run_external_video_gate(run_dir: Path) -> dict[str, Any] | None:
     """Prefer qa_gate --stage F; return parsed F report if produced."""
+    # render.py → compose 已在「外层 qa_gate --stage F」之内；禁止再嵌套跑 F，否则会递归启动 render/ffmpeg。
+    if os.environ.get("CONTENT_FACTORY_SKIP_NESTED_F_GATE"):
+        return None
     gate_script = REPO_ROOT / "tools" / "qa_gate.py"
     if not gate_script.exists():
         return None
@@ -934,6 +1084,7 @@ def compose(run_dir: Path, force: bool = False, keep_temp: bool = False) -> dict
         vm = {
             "video_id": f"{run_dir.name}-v2",
             "compose_timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+            "renderer": "compose",
             "input_hash": input_hash,
             "output_mode": video_dict.get("output_mode", "pc"),
             "timing_mode": "audio_master",
@@ -969,6 +1120,11 @@ def compose(run_dir: Path, force: bool = False, keep_temp: bool = False) -> dict
             "status": "complete",
             "updated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         }
+        audio_meta = detect_audio_provenance(run_dir, audio)
+        vm["audio_provider"] = audio_meta["audio_provider"]
+        vm["audio_pipeline"] = audio_meta["audio_pipeline"]
+        vm["audio_generated_at"] = audio_meta["audio_generated_at"]
+        vm["audio"] = audio_meta
         vm_path = video_dir / "video_manifest.json"
         save_json(vm_path, vm)
         scene_asset_map_path = video_dir / "scene_asset_map.json"

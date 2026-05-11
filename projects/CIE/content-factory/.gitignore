@@ -1,0 +1,24 @@
+# 本地密钥与覆盖配置（勿提交）
+config/sources.local.yaml
+.env
+.env.*
+
+# Run 中的敏感或超大产物（按需取消注释）
+# runs/**/secrets/
+
+# 全轨占位 WAV（约 80MB+；分段 TTS 仍可按需提交）
+runs/**/video/audio/audio_full.wav
+
+# pytest
+.pytest_cache/
+
+# Python 虚拟环境
+.venv/
+
+# MLX-Audio 专用虚拟环境（见 requirements-mlx-audio.txt）
+.venv-mlx-audio/
+
+# 系统级声音资源（克隆参考等：体积/隐私；若要入库可 git add -f）
+assets/voices/**/*.wav
+assets/voices/**/*.m4a
+assets/voices/**/*.mp3

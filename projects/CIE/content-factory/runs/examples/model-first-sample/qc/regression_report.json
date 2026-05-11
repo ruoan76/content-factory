@@ -1,0 +1,77 @@
+{
+  "run_id": "examples/model-first-sample",
+  "generated_at": "2026-04-08T10:26:50.806642+00:00",
+  "passed": false,
+  "checks": {
+    "schema_compliance": {
+      "passed": false,
+      "checks": [
+        {
+          "file": "articles/article.json",
+          "exists": false,
+          "passed": false
+        },
+        {
+          "file": "decks/slides.json",
+          "exists": false,
+          "passed": false
+        },
+        {
+          "file": "storyboards/storyboard.json",
+          "exists": false,
+          "passed": false
+        },
+        {
+          "file": "video/captions.srt",
+          "exists": false,
+          "passed": false
+        },
+        {
+          "file": "video/video_manifest.json",
+          "exists": false,
+          "passed": false
+        },
+        {
+          "file": "decks/speaker_script.md",
+          "exists": false,
+          "passed": false
+        },
+        {
+          "file": "video/tts_aligned.srt",
+          "exists": false,
+          "passed": false
+        }
+      ]
+    },
+    "durations": {
+      "passed": true,
+      "checks": []
+    },
+    "hashes": {
+      "passed": false,
+      "checks": [
+        {
+          "file": "A.hotspots",
+          "exists": false,
+          "passed": false
+        },
+        {
+          "file": "B.themes",
+          "exists": false,
+          "passed": false
+        },
+        {
+          "file": "C.article",
+          "exists": false,
+          "passed": false
+        }
+      ]
+    }
+  },
+  "summary": {
+    "total_checks": 10,
+    "passed_checks": 0,
+    "failed_checks": 10
+  },
+  "note": "本工具为调试/回归用途，不进入正式编排流程"
+}

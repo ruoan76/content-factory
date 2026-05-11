@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pipeline Run State",
+  "type": "object",
+  "required": [
+    "state_version",
+    "current_stage",
+    "completed",
+    "waiting_hitl",
+    "waiting_async_comms",
+    "artifacts",
+    "errors",
+    "last_successful_hashes",
+    "last_tick_result"
+  ],
+  "properties": {
+    "state_version": { "type": "integer", "minimum": 0 },
+    "current_stage": { "type": "string" },
+    "completed": { "type": "array", "items": { "type": "string" } },
+    "waiting_hitl": { "type": "boolean" },
+    "waiting_hitl_stage": { "type": ["string", "null"] },
+    "waiting_async_comms": { "type": "boolean" },
+    "async_blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "reason", "affects_stage", "status", "detected_at"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "reason": { "type": "string" },
+          "affects_stage": { "type": "array", "items": { "type": "string" } },
+          "status": { "type": "string" },
+          "detected_at": { "type": "string" }
+        }
+      }
+    },
+    "pending_tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["task_id", "stage", "skill", "status", "retry_count", "created_at"],
+        "properties": {
+          "task_id": { "type": "string" },
+          "stage": { "type": "string" },
+          "skill": { "type": "string" },
+          "blocked_by": { "type": "array", "items": { "type": "string" } },
+          "reason": { "type": "string" },
+          "status": { "type": "string" },
+          "retry_count": { "type": "integer", "minimum": 0 },
+          "created_at": { "type": "string" },
+          "resumed_at": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "artifacts": { "type": "object" },
+    "errors": { "type": "array", "items": { "type": "object" } },
+    "last_successful_hashes": {
+      "type": "object",
+      "properties": {
+        "article_hash": { "type": "string" },
+        "deck_hash": { "type": "string" },
+        "render_signature": { "type": "string" }
+      }
+    },
+    "render_state": {
+      "type": "object",
+      "properties": {
+        "renderer_version": { "type": "string" },
+        "template_version": { "type": "string" },
+        "ir_version": { "type": "string" },
+        "report_path": { "type": "string" },
+        "last_render_at": { "type": ["string", "null"] }
+      }
+    },
+    "last_tick_at": { "type": ["string", "null"] },
+    "last_tick_result": {
+      "type": "string",
+      "enum": ["success", "no_op", "partial_success", "blocked", "waiting", "failed"]
+    }
+  }
+}

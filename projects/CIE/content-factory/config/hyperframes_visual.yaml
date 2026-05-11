@@ -1,0 +1,130 @@
+profile: "macro_cinematic_v1"
+
+tokens:
+  palette:
+    bg_start: "#0E1726"
+    bg_mid: "#1A2D47"
+    bg_end: "#111D2E"
+    text_primary: "#F4F7FF"
+    text_secondary: "#C7D4EE"
+    accent: "#66D1FF"
+    accent_warn: "#FFB86B"
+  typography:
+    title_size: 58
+    point_size: 34
+    caption_size: 34
+  motion:
+    camera_max_repeat: 2
+    fade_ratio: 0.2
+    pan_distance: 60
+    dolly_x: 35
+    dolly_y: -18
+    disable_zoom_camera: true
+    allowed_cameras: ["pan", "dolly", "static"]
+    ease_opening: "power2.out"
+    ease_shock: "expo.out"
+    ease_strategy: "power1.inOut"
+    ease_conclusion: "power2.inOut"
+  keyword_policy:
+    max_keywords: 10
+    highlight_top_n: 3
+    min_keyword_len: 2
+    max_keyword_len: 8
+  semantic_transitions:
+    risk:
+      effect: "brightness_pulse"
+      from: 0.92
+      to: 1.03
+      duration_ratio: 0.20
+      max_duration: 0.60
+      repeat: 1
+      yoyo: true
+      ease: "sine.inOut"
+      start_offset_sec: 0.08
+    strategy:
+      effect: "lift_in"
+      from_y: 8
+      from_opacity: 0.88
+      to_y: 0
+      to_opacity: 1.0
+      duration_ratio: 0.24
+      max_duration: 0.70
+      ease: "power2.out"
+      start_offset_sec: 0.08
+    conclusion:
+      effect: "contrast_focus"
+      from: 0.95
+      to: 1.08
+      duration_ratio: 0.18
+      max_duration: 0.55
+      ease: "power1.out"
+      start_offset_sec: 0.10
+
+layouts:
+  diagram:
+    - split_compare
+    - matrix_flow
+    - number_hero
+    - spotlight_quote
+    - quote_stack
+    - insight_banner
+  data_viz:
+    - chart_focus
+    - number_hero
+    - matrix_flow
+    - chart_dual_axis
+    - split_compare
+    - insight_banner
+  metaphor:
+    - hero_statement
+    - spotlight_quote
+    - split_compare
+    - quote_stack
+    - insight_banner
+  default:
+    - split_compare
+    - chart_focus
+    - insight_banner
+    - quote_stack
+
+section_themes:
+  - id: opening
+    ratio_start: 0.0
+    ratio_end: 0.22
+    palette:
+      bg_start: "#0C1B2D"
+      bg_mid: "#123250"
+      bg_end: "#0A1A2A"
+      accent: "#5ED1FF"
+      accent_warn: "#E9C46A"
+    motion_ease: "power2.out"
+  - id: shock
+    ratio_start: 0.22
+    ratio_end: 0.5
+    palette:
+      bg_start: "#1B1328"
+      bg_mid: "#36214F"
+      bg_end: "#121B2D"
+      accent: "#FF8A5B"
+      accent_warn: "#FFD166"
+    motion_ease: "expo.out"
+  - id: strategy
+    ratio_start: 0.5
+    ratio_end: 0.82
+    palette:
+      bg_start: "#0E1C22"
+      bg_mid: "#173746"
+      bg_end: "#0D212C"
+      accent: "#66D1FF"
+      accent_warn: "#8BD3A8"
+    motion_ease: "power1.inOut"
+  - id: conclusion
+    ratio_start: 0.82
+    ratio_end: 1.0
+    palette:
+      bg_start: "#1D1D2A"
+      bg_mid: "#2A2E46"
+      bg_end: "#161B2D"
+      accent: "#9FB3FF"
+      accent_warn: "#FFD6A5"
+    motion_ease: "power2.inOut"

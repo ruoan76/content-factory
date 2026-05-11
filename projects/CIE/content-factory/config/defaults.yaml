@@ -12,8 +12,48 @@ executor_mode: "model_only" # strict mode: model_only only
 qc_profile: "standard" # minimal | standard | strict
 qc_fail_on_warn: false
 qa:
+  # 口播审美门禁 profile：standard | strict | web_native（互联网口播优质向，见 docs/qa/speaker_aesthetic_rubric.md）
+  speaker_aesthetic_profile: web_native
+  # C 阶段是否在 article 绑定前串联 tools/run/validate_theme_candidates.py（需 themes/theme_candidates.json；缺文件则跳过）
+  validate_theme_in_c: false
+  # G 阶段是否额外校验 qc/slide_semantic/S*.json（与 tools/run/qa_slide_semantic.py 一致）；默认关以免误伤未走 G-semantic 的 run
+  slide_semantic_in_g: false
+  # 为 true 且 slide_semantic_in_g 时，要求 qc/slide_llm_input_manifest.json 与逐页 JSON 一一对应
+  slide_semantic_strict_manifest: true
+  slide_semantic_fail_on_degraded: false
+  slide_semantic_require_main_claim: false
+  # B+/A+/C+：要求 qc/B_llm_review.json、qc/A_llm_review.json、qc/C_llm_review*.json 已落盘且通过
+  # tools/run/validate_llm_article_review.py（见 docs/workflows/quality-gates-topic-research-article.md §6）。
+  # runs/<id>/run.yaml 可设 llm_review_enforce: false 跳过；demo_/example_/sample run 自动跳过。
+  llm_review_enforce: true
+  llm_review_stages:
+    - B
+    - A
+    - C
   video:
+    fail_on_unpublishable: false
+    enforce_non_silent_audio: true
+    min_mean_volume_db: -45
     strict_allowed_render_source_profiles: ["deck_pages"]
+    enforce_model_tts_source: true
+    allowed_audio_providers: ["mlx_customvoice", "mlx_qwen3_tts", "qwen3_tts", "mlx"]
+    enforce_audio_freshness: true
+  deck:
+    # product_run_profile=data_report_interpretation 且存在 assets/data_report/asset_manifest.json 时：
+    # manifest 中 chart 路径缺文件默认仅警告；true 则 D 阶段 qa_deck 阻断
+    data_report_chart_files_required: false
+
+# B/A/C 审稿：tools/run/llm_article_pipeline_review.py
+# 未写 llm_provider 时回退 speaker_script.llm_provider。
+# 默认走本机 Ollama OpenAI 兼容端点（与 docs/workflows/local-openai-llm-tooling.md 一致）；云端请设环境变量
+# OPENAI_BASE_URL / OPENAI_API_KEY，或在 run.yaml 的 llm_article_review 下覆盖 openai_base_url、llm_model。
+# 本机推荐：`qwen3.6:latest`（中文生成/审稿）；试跑可改 `qwen2.5:7b-instruct` 或 `qwen3:32b`。
+llm_article_review:
+  openai_base_url: "http://127.0.0.1:11434/v1"
+  llm_model: "qwen3.6:latest"
+  openai_timeout_sec: 600
+  cursor_agent_model: null
+  cursor_agent_timeout_sec: 900
 
 # 单次 run 资源上限（防刷爆；与红灯「新开付费」区分：此处为已授权通道下的上限）
 max_search_calls_per_run: 100
@@ -44,6 +84,11 @@ tts:
 
 # 默认渲染与素材策略（可被 run.yaml 覆盖）
 render:
+  # 素材提供层（与 renderer 解耦）：
+  # - comfyui: 使用外部生图/图片资产
+  # - hyperframes_html_only: 仅用 HyperFrames HTML/CSS 生成内容画面（无外部生图依赖）
+  # 默认改为 HyperFrames 页面制作链路，避免回落到占位图素材流。
+  asset_provider: "hyperframes_html_only" # comfyui | hyperframes_html_only
   animation_profile: "light"
   visual:
     min_image_coverage_ratio: 0.70
@@ -96,6 +141,13 @@ render:
 # 视频合成参数（可被 run.yaml 覆盖）
 # output_mode: pc | mobile | both — 与 profiles.*.enabled 共同决定实际产出
 video:
+  # 默认使用 HyperFrames 做页面设计与渲染；如需回退可在 run.yaml 覆盖为 compose。
+  renderer: "hyperframes" # compose | hyperframes
+  # Preferred namespace for F-stage asset provider.
+  # Backward compatible with legacy render.asset_provider.
+  asset_provider: "hyperframes_html_only" # comfyui | hyperframes_html_only
+  # 默认禁止静音兜底；仅 demo/排障 run 可在 run.yaml 显式开启。
+  allow_silent_audio_fallback: false
   output_mode: "pc" # pc | mobile | both
   fps: 30
   # 兼容旧配置：未写 profiles 时仍使用下列标量
@@ -140,6 +192,12 @@ video:
 # 口播 / 字幕策略（G/H 透传；mobile_compact 时模型可生成更短 on-screen 文案）
 speaker_script:
   mobile_compact: false # true 时优先短句（可选，由生成阶段读取）
+  # 项目关键词：生成口播时提示覆盖；qa_speaker_content 特异性门禁（空列表则跳过该比例门槛）
+  project_keywords: []
+  prompt:
+    rubric_injection: true # 在 system 中附加审美约束摘要
+  self_check: false # 生成后跑 qa_speaker_content（可用 CLI --self-check 覆盖）
+  refine_on_fail: false # 自检失败时润色 1 轮，仅 openai_compatible；CLI --refine
 
   # --- G 阶段「模型驱动」：`tools/video/generate_speaker_script.py` ---
   # Cursor 侧：与本机 Cursor CLI `agent` 使用同一套订阅模型（非 OpenAI HTTP）。
@@ -152,5 +210,6 @@ speaker_script:
   # Cursor CLI：`agent -p --model <cursor_agent_model>`，名称须与本机 `agent models` 一致（随 Cursor 版本变化）。
   cursor_agent_model: "gpt-5.2"
 
-  # OpenAI 兼容 API（llm_provider=openai_compatible 时使用）
-  llm_model: "gpt-4o-mini"
+  # OpenAI 兼容 API（llm_provider=openai_compatible 时使用）；本机 Ollama 与 llm_article_review 对齐为 qwen3.6:latest
+  llm_model: "qwen3.6:latest"
+  openai_timeout_sec: 600

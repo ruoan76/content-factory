@@ -1,0 +1,15 @@
+# 品牌与合规展示；与 reference/aesthetic 冲突时以本文件为准。
+
+brand_name: "ruoan group"
+primary_color: "#1a1a1a"
+secondary_color: "#666666"
+accent_color: "#0066cc"
+
+# 片头片尾、免责声明等短句（按实际法务修改）
+disclaimer_snippet: "内容仅供信息参考，不构成任何建议。"
+
+# 口播、正文、字幕中禁止出现的词或短语（小写匹配时可做大小写不敏感）
+forbidden_words: []
+
+# Logo 路径（相对 content-factory 根或绝对 URL，由 deck.render 约定）
+logo_path: "content-factory/reference/logo/ruoan-logo.png"

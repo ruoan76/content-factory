@@ -1,0 +1,30 @@
+{
+  "state_version": 7,
+  "current_stage": "D",
+  "completed": ["A", "B", "C"],
+  "waiting_hitl": false,
+  "waiting_hitl_stage": null,
+  "waiting_async_comms": false,
+  "async_blockers": [],
+  "pending_tasks": [],
+  "artifacts": {
+    "A": ["runs/example/raw/sources/hotspots.json"],
+    "B": ["runs/example/themes/theme_candidates.json"],
+    "C": ["runs/example/articles/article.json"]
+  },
+  "errors": [],
+  "last_successful_hashes": {
+    "article_hash": "sample_article_hash",
+    "deck_hash": "2dbe1213b509b3774e57bf65783842be38286c7ce9ea0d4e85a02d87f1426dc2",
+    "render_signature": "sample_render_signature"
+  },
+  "render_state": {
+    "renderer_version": "1.0.0",
+    "template_version": "v1.0.0",
+    "ir_version": "v1.0.0",
+    "report_path": "runs/examples/model-first-sample/decks/render_report.json",
+    "last_render_at": "2026-04-07T14:10:00Z"
+  },
+  "last_tick_at": "2026-04-07T14:05:00Z",
+  "last_tick_result": "success"
+}

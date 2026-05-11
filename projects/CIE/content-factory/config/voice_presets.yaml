@@ -1,0 +1,24 @@
+# 声线克隆预设（v1 评审冻结）。与 run.yaml 中 tts.voice（CustomVoice 预设）互斥。
+# 使用方式：run.yaml → tts.voice_preset: <slug>
+# 优先级：tts.reference_audio + reference_transcript（显式路径）> voice_preset > 自动发现 system/
+#
+# 各 preset 默认路径见 assets/voices/presets/<slug>/；初版 briefing/teach/story 可为
+# 指向 system 的占位链接，录制独立参考音后替换同目录下 wav/txt 即可。
+version: 1
+presets:
+  default_neutral:
+    label_zh: 通用中性
+    reference_audio: assets/voices/system/reference.wav
+    reference_transcript: assets/voices/system/reference_transcript.txt
+  briefing_exec:
+    label_zh: 研判·职场 briefing
+    reference_audio: assets/voices/presets/briefing_exec/reference.wav
+    reference_transcript: assets/voices/presets/briefing_exec/reference_transcript.txt
+  teach_clear:
+    label_zh: 教学·清单
+    reference_audio: assets/voices/presets/teach_clear/reference.wav
+    reference_transcript: assets/voices/presets/teach_clear/reference_transcript.txt
+  story_warm:
+    label_zh: 叙事·人文
+    reference_audio: assets/voices/presets/story_warm/reference.wav
+    reference_transcript: assets/voices/presets/story_warm/reference_transcript.txt

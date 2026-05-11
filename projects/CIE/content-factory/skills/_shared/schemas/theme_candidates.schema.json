@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://content-factory.local/schema/theme_candidates.json",
+  "title": "Theme candidates (B stage)",
+  "oneOf": [
+    {
+      "title": "modern",
+      "type": "object",
+      "required": ["candidates", "selected_theme_id"],
+      "properties": {
+        "run_id": { "type": "string" },
+        "generated_at": { "type": "string" },
+        "candidates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["theme_id", "title", "selected"],
+            "properties": {
+              "theme_id": { "type": "string", "minLength": 1 },
+              "title": { "type": "string" },
+              "score": { "type": "number" },
+              "rationale": { "type": "string" },
+              "selected": { "type": "boolean" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "selected_theme_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Must equal theme_id of exactly one candidate with selected true"
+        }
+      },
+      "additionalProperties": true
+    },
+    {
+      "title": "legacy_themes_array",
+      "type": "object",
+      "required": ["themes"],
+      "properties": {
+        "themes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["theme_id", "title"],
+            "properties": {
+              "theme_id": { "type": "string", "minLength": 1 },
+              "title": { "type": "string" },
+              "angle": { "type": "string" },
+              "audience": { "type": "string" },
+              "keywords": { "type": "array", "items": { "type": "string" } },
+              "risk_flags": { "type": "array" },
+              "source_refs": { "type": "array" },
+              "rank_scores": { "type": "object", "additionalProperties": true }
+            },
+            "additionalProperties": true
+          }
+        },
+        "generated_at": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  ]
+}

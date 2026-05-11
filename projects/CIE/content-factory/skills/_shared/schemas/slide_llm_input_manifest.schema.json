@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://content-factory.local/schemas/slide_llm_input_manifest.schema.json",
+  "title": "slide_llm_input_manifest",
+  "description": "G-semantic 逐页口播的输入契约（双轨：article_led / deck_led）。规划见 docs/workflows/llm-slide-semantic-narration-plan.md",
+  "$defs": {
+    "constraints": {
+      "type": "object",
+      "description": "与 run.yaml 对齐的生成约束快照",
+      "properties": {
+        "domain": { "type": "string" },
+        "publish_tone": { "type": "string" },
+        "evidence_level": { "type": "string" },
+        "speaker_aesthetic_profile": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "article_anchor": {
+      "type": "object",
+      "description": "article_led：文章侧溯源锚点（至少 heading_path）",
+      "required": ["heading_path"],
+      "properties": {
+        "section_id": { "type": "string" },
+        "heading_path": { "type": "string" },
+        "excerpt_sha256": { "type": "string" },
+        "char_span": {
+          "type": "object",
+          "required": ["start", "end"],
+          "properties": {
+            "start": { "type": "integer", "minimum": 0 },
+            "end": { "type": "integer", "minimum": 0 }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "slide_article": {
+      "type": "object",
+      "required": ["slide_id", "article_anchor"],
+      "properties": {
+        "slide_id": { "type": "string", "pattern": "^S\\d{2}$" },
+        "title": { "type": "string" },
+        "bullets": { "type": "array", "items": { "type": "string" } },
+        "speaker_notes": { "type": "string" },
+        "extract_text": { "type": "string", "description": "可选：OCR/摘录补充画面" },
+        "image_ref": { "type": "string" },
+        "article_anchor": { "$ref": "#/$defs/article_anchor" },
+        "chapter_id": { "type": "string" },
+        "p0_spans": { "type": "array", "items": { "type": "string" } },
+        "vision_mode": { "type": "string", "enum": ["full", "lite", "hybrid", "off"], "default": "lite" }
+      },
+      "additionalProperties": false
+    },
+    "slide_deck": {
+      "type": "object",
+      "required": ["slide_id", "extract_text"],
+      "properties": {
+        "slide_id": { "type": "string", "pattern": "^S\\d{2}$" },
+        "title": { "type": "string" },
+        "bullets": { "type": "array", "items": { "type": "string" } },
+        "speaker_notes": { "type": "string" },
+        "extract_text": { "type": "string" },
+        "image_ref": { "type": "string" },
+        "chapter_id": { "type": "string" },
+        "p0_spans": { "type": "array", "items": { "type": "string" } },
+        "vision_mode": { "type": "string", "enum": ["full", "lite", "hybrid", "off"], "default": "hybrid" }
+      },
+      "additionalProperties": false
+    },
+    "manifest_article_led": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "run_id",
+        "narration_track",
+        "deck_hash_ref",
+        "article_release_sha256",
+        "slides",
+        "constraints"
+      ],
+      "properties": {
+        "schema_version": { "type": "string", "const": "1.0.0" },
+        "run_id": { "type": "string" },
+        "narration_track": { "type": "string", "const": "article_led" },
+        "deck_hash_ref": {
+          "type": "string",
+          "description": "须与 decks/slides.json 根 deck_hash 一致"
+        },
+        "article_release_sha256": {
+          "type": "string",
+          "description": "articles/article_release.md 的 sha256，用于重跑幂等"
+        },
+        "slides": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/slide_article" }
+        },
+        "constraints": { "$ref": "#/$defs/constraints" }
+      },
+      "additionalProperties": false
+    },
+    "manifest_deck_led": {
+      "type": "object",
+      "required": ["schema_version", "run_id", "narration_track", "deck_hash_ref", "slides", "constraints"],
+      "properties": {
+        "schema_version": { "type": "string", "const": "1.0.0" },
+        "run_id": { "type": "string" },
+        "narration_track": { "type": "string", "const": "deck_led" },
+        "deck_hash_ref": { "type": "string" },
+        "article_release_sha256": {
+          "type": "string",
+          "description": "可选：存在 C 稿时写入，供 Critique 防矛盾"
+        },
+        "slides": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/slide_deck" }
+        },
+        "constraints": { "$ref": "#/$defs/constraints" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [{ "$ref": "#/$defs/manifest_article_led" }, { "$ref": "#/$defs/manifest_deck_led" }]
+}

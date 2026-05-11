@@ -1,0 +1,233 @@
+version: "brand_v1.0"
+updated_at: "2026-04-30"
+
+brand:
+  id: "cie_personal_brand"
+  display_name: "若安"
+  default_preset: "finance_pro"
+  tone:
+    - "rational"
+    - "credible"
+    - "strategic"
+
+tokens:
+  color:
+    primary: "#66D1FF"
+    secondary: "#8BD3A8"
+    bg_start: "#0E1726"
+    bg_mid: "#1A2D47"
+    bg_end: "#111D2E"
+    text_primary: "#F4F7FF"
+    text_secondary: "#C7D4EE"
+    risk: "#FF8A5B"
+    strategy: "#7BE0B4"
+    conclusion: "#9FB3FF"
+  typography:
+    title_size: 58
+    body_size: 34
+    caption_size: 34
+  spacing:
+    safe_margin_x: 120
+    safe_margin_y: 90
+    safe_top: 118
+    safe_bottom: 128
+
+motion:
+  policy:
+    canvas_lock: true
+    global_pan_enabled: false
+    allow_scale_camera: false
+    focus_dim_opacity: 0.46
+    phase_intro_ratio: 0.18
+    phase_outro_ratio: 0.14
+  semantic_transitions:
+    risk:
+      effect: "brightness_pulse"
+      from: 0.92
+      to: 1.03
+      duration_ratio: 0.20
+      max_duration: 0.60
+      repeat: 1
+      yoyo: true
+      ease: "sine.inOut"
+      start_offset_sec: 0.08
+    strategy:
+      effect: "lift_in"
+      from_y: 8
+      from_opacity: 0.88
+      to_y: 0
+      to_opacity: 1.0
+      duration_ratio: 0.24
+      max_duration: 0.70
+      ease: "power2.out"
+      start_offset_sec: 0.08
+    conclusion:
+      effect: "contrast_focus"
+      from: 0.95
+      to: 1.08
+      duration_ratio: 0.18
+      max_duration: 0.55
+      ease: "power1.out"
+      start_offset_sec: 0.10
+  highlight_policy:
+    top_n: 3
+    max_keywords: 10
+    min_keyword_len: 2
+    max_keyword_len: 8
+
+components:
+  visibility:
+    show_brand_anchor: true
+    show_chapter_bar: true
+    show_internal_debug_labels: false
+    show_player_controls: false
+
+layouts:
+  families:
+    opening:
+      - "split_compare"
+      - "matrix_flow"
+      - "number_hero"
+    analysis:
+      - "chart_focus"
+      - "chart_dual_axis"
+      - "split_compare"
+    strategy:
+      - "insight_banner"
+      - "matrix_flow"
+      - "quote_stack"
+    conclusion:
+      - "hero_statement"
+      - "spotlight_quote"
+      - "quote_stack"
+  scheduling:
+    avoid_recent_repeat_window: 2
+    global_repeat_penalty_weight: 3
+
+delivery:
+  aspect_ratios:
+    default: "16:9"
+    supported:
+      - "16:9"
+      - "9:16"
+  safety:
+    forbid_debug_overlay: true
+    forbid_canvas_translation: true
+
+presets:
+  finance_pro:
+    description: "默认金融专业风格"
+    tokens:
+      color:
+        primary: "#66D1FF"
+        risk: "#FF8A5B"
+        strategy: "#7BE0B4"
+        conclusion: "#9FB3FF"
+    motion:
+      policy:
+        canvas_lock: true
+        global_pan_enabled: false
+  minimal_clean:
+    description: "极简信息风格"
+    tokens:
+      color:
+        primary: "#8FC7FF"
+        risk: "#A7C9E9"
+        text_primary: "#EEF4FF"
+        text_secondary: "#C3CEDB"
+        bg_start: "#101820"
+        bg_mid: "#152330"
+        bg_end: "#0F1A24"
+      typography:
+        title_size: 54
+        body_size: 31
+        caption_size: 31
+    motion:
+      semantic_transitions:
+        risk:
+          from: 0.96
+          to: 1.01
+          duration_ratio: 0.16
+        strategy:
+          from_y: 4
+          duration_ratio: 0.18
+        conclusion:
+          effect: "thesis_lock"
+          from_opacity: 0.86
+          to_opacity: 1.0
+          from_y: 6
+          to_y: 0
+          duration_ratio: 0.26
+          max_duration: 0.72
+          ease: "power2.out"
+          start_offset_sec: 0.08
+      highlight_policy:
+        top_n: 2
+    layouts:
+      diagram:
+        - "split_compare"
+        - "quote_stack"
+        - "chart_focus"
+      data_viz:
+        - "chart_focus"
+        - "split_compare"
+        - "quote_stack"
+      metaphor:
+        - "spotlight_quote"
+        - "quote_stack"
+        - "hero_statement"
+      default:
+        - "split_compare"
+        - "chart_focus"
+        - "quote_stack"
+  tech_bold:
+    description: "科技高对比风格"
+    tokens:
+      color:
+        primary: "#4FD8FF"
+        risk: "#FF6A6A"
+        bg_start: "#070B14"
+        bg_mid: "#0E1F3A"
+        bg_end: "#050A12"
+        text_primary: "#F6FAFF"
+        text_secondary: "#D6E6FF"
+      typography:
+        title_size: 64
+        body_size: 36
+        caption_size: 35
+    motion:
+      semantic_transitions:
+        risk:
+          to: 1.08
+          duration_ratio: 0.26
+        strategy:
+          duration_ratio: 0.30
+        conclusion:
+          effect: "thesis_lock"
+          from_opacity: 0.82
+          to_opacity: 1.0
+          from_y: 8
+          to_y: 0
+          duration_ratio: 0.30
+          max_duration: 0.78
+          ease: "power2.out"
+          start_offset_sec: 0.06
+      highlight_policy:
+        top_n: 4
+    layouts:
+      diagram:
+        - "matrix_flow"
+        - "number_hero"
+        - "insight_banner"
+      data_viz:
+        - "chart_dual_axis"
+        - "number_hero"
+        - "matrix_flow"
+      metaphor:
+        - "hero_statement"
+        - "insight_banner"
+        - "matrix_flow"
+      default:
+        - "matrix_flow"
+        - "number_hero"
+        - "insight_banner"

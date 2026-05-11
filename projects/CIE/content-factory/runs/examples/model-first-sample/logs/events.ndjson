@@ -1,0 +1,7 @@
+{"ts":"2026-04-07T13:00:00Z","run_id":"example-model-first","stage":"A","skill":"hotspot.fetch","event":"start","detail":"tick begin","state_patch":null}
+{"ts":"2026-04-07T13:10:00Z","run_id":"example-model-first","stage":"A","skill":"hotspot.fetch","event":"done","detail":"generated hotspots","state_patch":{"completed_add":["A"],"current_stage":"B"}}
+{"ts":"2026-04-07T13:20:00Z","run_id":"example-model-first","stage":"B","skill":"theme.rank","event":"start","detail":"tick begin","state_patch":null}
+{"ts":"2026-04-07T13:30:00Z","run_id":"example-model-first","stage":"B","skill":"theme.rank","event":"done","detail":"ranked themes","state_patch":{"completed_add":["B"],"current_stage":"C"}}
+{"ts":"2026-04-07T13:40:00Z","run_id":"example-model-first","stage":"C","skill":"article.draft","event":"start","detail":"tick begin","state_patch":null}
+{"ts":"2026-04-07T13:50:00Z","run_id":"example-model-first","stage":"C","skill":"article.draft","event":"done","detail":"article drafted","state_patch":{"completed_add":["C"],"current_stage":"D"}}
+{"ts":"2026-04-07T14:00:00Z","run_id":"example-model-first","stage":"C","skill":"qa.gate","event":"done","detail":"qc passed for stage C","state_patch":{"qc":{"stage":"C","passed":true}}}

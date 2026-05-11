@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://content-factory.local/schema/article.json",
+  "title": "Article",
+  "type": "object",
+  "required": ["article_id", "body_md", "outline", "citations", "content_hash"],
+  "properties": {
+    "article_id": { "type": "string" },
+    "body_md": { "type": "string" },
+    "outline": { "type": "array", "items": { "type": "string" } },
+    "citations": { "type": "array", "items": { "type": "object" } },
+    "last_factcheck_note": { "type": "string" },
+    "content_hash": { "type": "string" }
+  },
+  "additionalProperties": true
+}

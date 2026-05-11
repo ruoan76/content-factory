@@ -1,0 +1,25 @@
+{
+  "run_id": "<run_id>",
+  "feedback_entries": [
+    {
+      "entry_id": "fb-001",
+      "stage": "F",
+      "rating": 4,
+      "comment": "视频整体质量很好，但口播在第 3 段有些卡顿，建议重新生成 TTS。配图风格统一，很喜欢写实摄影风格。",
+      "category": "video_quality",
+      "recorded_at": "2026-04-11T12:00:00Z",
+      "recorded_by": "human"
+    },
+    {
+      "entry_id": "fb-002",
+      "stage": "D",
+      "rating": 5,
+      "comment": "PPT 配图非常精美，镜头语言描述详细，建议保持这种专业摄影风格的提示词。",
+      "category": "deck_visuals",
+      "recorded_at": "2026-04-11T10:00:00Z",
+      "recorded_by": "human"
+    }
+  ],
+  "created_at": "2026-04-11T08:00:00Z",
+  "updated_at": "2026-04-11T12:00:00Z"
+}

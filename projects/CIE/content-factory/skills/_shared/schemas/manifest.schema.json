@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pipeline Run Manifest",
+  "type": "object",
+  "required": ["run_id", "generated_at", "files"],
+  "properties": {
+    "run_id": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["path", "sha256", "updated_at"],
+        "properties": {
+          "path": { "type": "string" },
+          "sha256": { "type": "string" },
+          "updated_at": { "type": "string" }
+        }
+      }
+    },
+    "last_successful_hashes": {
+      "type": "object",
+      "properties": {
+        "article_hash": { "type": "string" },
+        "deck_hash": { "type": "string" },
+        "render_signature": { "type": "string" }
+      }
+    },
+    "toolchain": {
+      "type": "object",
+      "properties": {
+        "llm": {
+          "type": "object",
+          "properties": {
+            "provider": { "type": "string" },
+            "model": { "type": "string" },
+            "version": { "type": "string" }
+          }
+        },
+        "tts": {
+          "type": "object",
+          "properties": {
+            "provider": { "type": "string" },
+            "model": { "type": "string" },
+            "version": { "type": "string" }
+          }
+        },
+        "render": {
+          "type": "object",
+          "properties": {
+            "engine": { "type": "string" },
+            "version": { "type": "string" },
+            "renderer_version": { "type": "string" },
+            "template_version": { "type": "string" },
+            "ir_version": { "type": "string" }
+          }
+        }
+      }
+    },
+    "render_metadata": {
+      "type": "object",
+      "properties": {
+        "render_signature": { "type": "string" },
+        "renderer_version": { "type": "string" },
+        "template_version": { "type": "string" },
+        "ir_version": { "type": "string" },
+        "report_path": { "type": "string" }
+      }
+    }
+  }
+}

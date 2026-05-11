@@ -1,0 +1,53 @@
+# 复制为 runs/<id>/run.yaml 并按需修改
+#
+# 复制本文件到空目录后，建议先执行（保证含 storyboards/ 等路径）：
+#   python tools/run/ensure_run_layout.py --run-dir runs/<id> --qc
+#   解读向且需占位 manifest 时可加 --data-report（若 run.yaml 已含 product_run_profile: data_report_interpretation 会自动补）
+
+lang: "zh-CN"
+target_pages: 12
+target_video_length_sec: 180
+qc_profile: "standard"
+
+# --- 产品分叉（可选）---
+# default：叙事/科普向默认行为（可不写）。
+# data_report_interpretation：经营详版 / 数据报告解读向；见 docs/workflows/data-report-interpretation-run.md
+# D 阶段 qa_deck 在取值为 data_report_interpretation 时会追加「图表资产 / 渲染策略」类警告（非阻断）。
+# product_run_profile: data_report_interpretation
+
+# 口播审美：不填则读 config/defaults.yaml 的 qa.speaker_aesthetic_profile（默认 web_native）
+# qa:
+#   speaker_aesthetic_profile: standard  # standard | strict | web_native
+#   # G-semantic：在 qa_gate --stage G 内串联 qc/slide_semantic 校验（须先有 S*.json；见 docs/workflows/llm-slide-semantic-narration-plan.md）
+#   slide_semantic_in_g: true
+#   slide_semantic_strict_manifest: true  # 需要 qc/slide_llm_input_manifest.json；false 则只做 grounding / interpret_lite 抽检
+#   slide_semantic_fail_on_degraded: true   # flags.degraded 的页阻断 G
+#   slide_semantic_require_main_claim: true # main_claim_preview 非空
+#   deck:
+#     # 解读向 manifest 中 chart 文件缺失时是否阻断 D（默认 false，读 config/defaults.yaml）
+#     data_report_chart_files_required: false
+
+# 视频产出：pc | mobile | both（与 config/defaults.yaml 合并）
+video:
+  output_mode: "pc"
+  # output_mode: "both"  # 需 D-2 为每页提供 pc + mobile 素材（见 tools/assets/README.md）
+
+# 口播：关键词供生成与 qa_speaker_content 特异性门禁（可列表或逗号串）
+# speaker_script:
+#   project_keywords: ["项目名", "核心概念"]
+#   prompt:
+#     rubric_injection: true
+#   self_check: true
+#   refine_on_fail: true
+speaker_script:
+  mobile_compact: false
+
+# MLX 克隆 TTS 超参（temperature、chunk_max_chars 等）可写在此；model 由代码固定为
+# mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16，勿在此写 tts.model（会被忽略）
+# tts:
+#   temperature: 0.45
+
+# 可选：人工约定字段（当前无代码强制读取）。流程权威：docs/规划设计方案.md §0.1（C 前至多一次 last30days）
+# research:
+#   last30days:
+#     suggest: true   # true 时期望 raw/notes 有 *-raw.md；未跑须在 source_digest 说明原因

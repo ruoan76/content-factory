@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://content-factory.local/schema/deck.json",
+  "title": "Deck",
+  "type": "object",
+  "required": ["deck_id", "deck_hash", "slides"],
+  "properties": {
+    "output_mode": {
+      "type": "string",
+      "enum": ["pc", "mobile", "both"],
+      "description": "可选；与全局 video.output_mode 对齐，用于 slides 密度提示。"
+    },
+    "deck_id": { "type": "string" },
+    "deck_hash": { "type": "string" },
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slide_id", "title", "bullets", "speaker_notes", "visual_hint"],
+        "properties": {
+          "slide_id": { "type": "string" },
+          "title": { "type": "string" },
+          "bullets": { "type": "array", "items": { "type": "string" } },
+          "speaker_notes": { "type": "string" },
+          "visual_hint": { "type": "string" },
+          "visual_type": {
+            "type": "string",
+            "enum": ["diagram", "metaphor", "product_mock", "data_viz", "portrait_scene"]
+          },
+          "image_brief": { "type": "string" },
+          "shot_type": { "type": "string", "enum": ["wide", "medium", "close"] },
+          "must_include": { "type": "array", "items": { "type": "string" } },
+          "must_exclude": { "type": "array", "items": { "type": "string" } },
+          "style_profile": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

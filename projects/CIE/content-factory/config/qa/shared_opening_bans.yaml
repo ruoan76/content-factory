@@ -1,0 +1,23 @@
+# 额外「模板套话」短语 — 与代码内置列表合并（不替换内置）。
+# - tools/content/qa_speaker_content.py → REPEATED_PHRASES 计数
+# - tools/storyboard/expression_diversity.py → 禁用子串扫描
+# 编辑此处可同时影响口播审美门禁与 E 阶段表达多样性（E-QC-01）。
+
+repeated_template_phrases: []
+
+# 口播正文不应出现的「内部流程 / 工程用语」子串（听众无上下文）。
+# - tools/content/qa_speaker_content.py → 非阻断告警 + metrics.internal_leak_hits
+# 按需增删；避免过宽以免误伤正常汉语（如单独「门禁」易与业务黄灯混用，故用更长短语）。
+internal_process_leak_substrings:
+  - 启动卡
+  - 三万的写作项目
+  - qa_gate
+  - QA_GATE
+  - 异步沟通
+  - runs/
+  - manifest.json
+  - video_manifest
+  - F_report
+  - H_report
+  - G_report
+  - 门禁阶段

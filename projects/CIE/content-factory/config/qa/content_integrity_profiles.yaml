@@ -1,0 +1,60 @@
+profiles:
+  longform:
+    max_h2: 12
+    template_warn_threshold: 30
+    required_keywords:
+      - 风险
+      - 结论
+    process_patterns:
+      - 阶段结论
+      - 下一轮
+      - 扩写路线图
+      - 第[一二三四五六七八九十0-9]+轮
+    template_terms:
+      - 模板
+      - 建议
+      - 示例
+      - 可直接用
+      - 写法
+      - 附录
+    dup_keywords:
+      - 持续交付
+      - 可持续成本
+      - 系统协同
+
+  script:
+    max_h2: 20
+    template_warn_threshold: 40
+    required_keywords: []
+    process_patterns:
+      - 下一轮
+      - 待补
+      - TODO
+      - TBD
+    template_terms:
+      - 模板
+      - 示例
+      - 占位
+      - 待补
+    dup_keywords:
+      - 我们
+      - 接下来
+      - 然后
+
+  brief:
+    max_h2: 8
+    template_warn_threshold: 20
+    required_keywords: []
+    process_patterns:
+      - 下一轮
+      - 阶段结论
+      - TODO
+      - TBD
+    template_terms:
+      - 模板
+      - 建议
+      - 示例
+    dup_keywords:
+      - 建议
+      - 方向
+      - 策略

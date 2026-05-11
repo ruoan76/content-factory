@@ -1,0 +1,52 @@
+{
+  "run_id": "example-model-first",
+  "generated_at": "2026-04-07T14:05:00Z",
+  "files": {
+    "A.hotspots": {
+      "path": "runs/example/raw/sources/hotspots.json",
+      "sha256": "sample_sha256_hotspots",
+      "updated_at": "2026-04-07T13:10:00Z"
+    },
+    "B.themes": {
+      "path": "runs/example/themes/theme_candidates.json",
+      "sha256": "sample_sha256_themes",
+      "updated_at": "2026-04-07T13:30:00Z"
+    },
+    "C.article": {
+      "path": "runs/example/articles/article.json",
+      "sha256": "sample_sha256_article",
+      "updated_at": "2026-04-07T13:50:00Z"
+    }
+  },
+  "last_successful_hashes": {
+    "article_hash": "sample_article_hash",
+    "deck_hash": "2dbe1213b509b3774e57bf65783842be38286c7ce9ea0d4e85a02d87f1426dc2",
+    "render_signature": "sample_render_signature"
+  },
+  "toolchain": {
+    "llm": {
+      "provider": "openai",
+      "model": "gpt-5.x",
+      "version": "2026-xx"
+    },
+    "tts": {
+      "provider": "sample-tts",
+      "model": "sample-voice",
+      "version": "1.0"
+    },
+    "render": {
+      "engine": "pptxgenjs",
+      "version": "1.0.0",
+      "renderer_version": "1.0.0",
+      "template_version": "v1.0.0",
+      "ir_version": "v1.0.0"
+    }
+  },
+  "render_metadata": {
+    "render_signature": "sample_render_signature",
+    "renderer_version": "1.0.0",
+    "template_version": "v1.0.0",
+    "ir_version": "v1.0.0",
+    "report_path": "runs/examples/model-first-sample/decks/render_report.json"
+  }
+}

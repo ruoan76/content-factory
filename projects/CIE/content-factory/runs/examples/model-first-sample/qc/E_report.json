@@ -1,0 +1,48 @@
+{
+  "stage": "E",
+  "profile": "strict",
+  "passed": false,
+  "blocking_issues": [
+    "expression_diversity: dominant opening pattern covers 75% of scenes (>50% threshold)"
+  ],
+  "warnings": [
+    "expression_diversity: dominant opening pattern covers 75% of scenes (>50% threshold)"
+  ],
+  "metrics": {
+    "expression_diversity": {
+      "scene_count": 12,
+      "non_empty_voiceover": 12,
+      "unique_opening_patterns": 4,
+      "max_pattern_share": 0.75,
+      "max_signature_repeat": 1,
+      "forbidden_occurrences": 0
+    },
+    "expression_pattern_distribution": {
+      "greeting": 1,
+      "page_ref": 1,
+      "other": 9,
+      "statement": 1
+    },
+    "duration_drift_ratio": 0.0,
+    "scene_count": 12,
+    "total_duration_sec": 180.0,
+    "avg_scene_duration_sec": 15.0,
+    "voiceover_total_chars": 545,
+    "avg_chars_per_sec": 3.03,
+    "scene_type_distribution": {
+      "metaphor": 1,
+      "diagram": 11
+    },
+    "camera_distribution": {
+      "pan": 3,
+      "static": 3,
+      "zoom_out": 3,
+      "zoom_in": 3
+    },
+    "motion_intensity_distribution": {
+      "medium": 12
+    },
+    "beat_points_avg_count": 3.0
+  },
+  "checked_at": "2026-04-10T10:13:22+0800"
+}

@@ -1,0 +1,3 @@
+# 专用于 scripts/mlx_qwen3_tts_clone.py：在 .venv-mlx-audio 中安装
+mlx-audio==0.4.2
+soundfile>=0.12

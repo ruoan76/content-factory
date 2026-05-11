@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QC Report",
+  "type": "object",
+  "required": ["stage", "profile", "passed", "blocking_issues", "warnings", "metrics", "remediation_suggestions", "next_iteration_inputs"],
+  "properties": {
+    "stage": { "type": "string" },
+    "profile": { "type": "string" },
+    "passed": { "type": "boolean" },
+    "blocking_issues": { "type": "array", "items": { "type": "string" } },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "metrics": { "type": "object" },
+    "remediation_suggestions": { "type": "array", "items": { "type": "string" } },
+    "next_iteration_inputs": { "type": "array", "items": { "type": "string" } }
+  }
+}

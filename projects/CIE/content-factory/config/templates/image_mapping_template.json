@@ -1,0 +1,47 @@
+{
+  "_comment": "图片映射配置模板 - 用于 PPT 重新合成工具",
+  "_version": "1.0.0",
+  "_description": "定义页码到图片文件名的映射关系",
+  "_usage": "复制此模板到 config/ 目录并根据实际图片文件名修改",
+  
+  "mapping": {
+    "1": "slide_01_cover.png",
+    "2": "slide_02_agenda.png",
+    "3": "slide_03_comparison.png",
+    "4": "slide_04_workflow.png",
+    "5": "slide_05_governance.png",
+    "6": "slide_06_framework.png",
+    "7": "slide_07_scenes.png",
+    "8": "slide_08_summary.png",
+    "9": "slide_09_scenario1.png",
+    "10": "slide_10_workflow.png",
+    "11": "slide_11_role_change.png",
+    "12": "slide_12_scenario2.png",
+    "13": "slide_13_example.png",
+    "14": "slide_14_collaboration.png",
+    "15": "slide_15_scenario3.png",
+    "16": "slide_16_governance.png",
+    "17": "slide_17_hitl.png",
+    "18": "slide_18_pipeline.png",
+    "19": "slide_19_identity.png",
+    "20": "slide_20_failure_modes.png",
+    "21": "slide_21_role_impact.png",
+    "22": "slide_22_org_chart.png",
+    "23": "slide_23_roadmap.png",
+    "24": "slide_24_metrics.png",
+    "25": "slide_25_action.png"
+  },
+  
+  "naming_patterns": [
+    "slide_{page:02d}_{description}.png",
+    "slide_{page:02d}_cursor.png",
+    "slide_{page:02d}_gen.png",
+    "slide_{page:02d}_comfyui.png"
+  ],
+  
+  "tips": {
+    "description": "mapping 中的文件名应该与实际生成的图片文件名一致",
+    "example": "如果第 1 页生成的图片是 slide_01_cursor.png，则 mapping 中 \"1\": \"slide_01_cursor.png\"",
+    "note": "如果图片文件名有规律（如 slide_01_*.png），可以使用通配符或留空让工具自动匹配"
+  }
+}

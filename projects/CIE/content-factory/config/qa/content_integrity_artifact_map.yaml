@@ -1,0 +1,11 @@
+stages:
+  C:
+    artifact_candidates:
+      - "articles/article_release.md"
+      - "articles/article.md"
+    profile: "longform"
+    report: "qc/C_integrity_report.json"
+  G:
+    artifact: "decks/speaker_script.md"
+    profile: "script"
+    report: "qc/G_integrity_report.json"

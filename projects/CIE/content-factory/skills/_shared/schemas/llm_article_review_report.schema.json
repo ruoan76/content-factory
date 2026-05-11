@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://content-factory.local/schema/llm_article_review_report.json",
+  "title": "LLM article pipeline review (B / A / C)",
+  "type": "object",
+  "required": ["run_id", "stage", "prompt_version", "issues"],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "stage": { "type": "string", "enum": ["B", "A", "C"] },
+    "model": { "type": "string", "description": "Optional; model id or cursor_agent label" },
+    "prompt_version": { "type": "string", "minLength": 1, "description": "Bump when system prompt changes" },
+    "passed_advisory": {
+      "type": "boolean",
+      "description": "Advisory only; does not replace qa_gate"
+    },
+    "summary": { "type": "string" },
+    "truncated": {
+      "type": "boolean",
+      "description": "True if input context was shortened for token limits"
+    },
+    "chunk_index": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "When C-stage article is reviewed in chunks; omit for single-shot"
+    },
+    "chunk_total": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Total chunks when chunk_index is set"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["severity", "category", "detail", "evidence_gap"],
+        "properties": {
+          "severity": { "type": "string", "enum": ["info", "warn", "critical"] },
+          "category": {
+            "type": "string",
+            "enum": [
+              "topic_alignment",
+              "source_gap",
+              "structure",
+              "claim_evidence",
+              "tone_compliance",
+              "longform",
+              "index_note_divergence",
+              "other"
+            ]
+          },
+          "location": { "type": "string", "description": "Heading hint or paragraph id" },
+          "detail": { "type": "string", "minLength": 1 },
+          "suggested_action": {
+            "type": "string",
+            "enum": ["human", "patch_article", "patch_research", "defer"],
+            "description": "defer = no change until more context"
+          },
+          "evidence_gap": {
+            "type": "boolean",
+            "description": "If true, do not patch facts in article without A update"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "patch_outline": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Minimal edit instructions; not the full article"
+    },
+    "revised_article_markdown": {
+      "type": ["string", "null"],
+      "description": "Only when revise mode; default null. True source remains articles/*.md until human merge."
+    }
+  },
+  "additionalProperties": true
+}

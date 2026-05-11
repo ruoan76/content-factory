@@ -1,0 +1,99 @@
+{
+  "version": "1.0",
+  "created_at": "2026-04-11T14:01:08.122203+00:00",
+  "updated_at": "2026-04-13T10:16:58.777445+00:00",
+  "runs": [
+    {
+      "run_id": "2026-04-11_canteen-guobao-tangcu-liji",
+      "created_at": "2026-04-11T14:01:08.122571+00:00",
+      "themes": [],
+      "domain": "高校与单位食堂 / 东北与鲁式快餐语境下的荤甜口菜肴",
+      "rating": {
+        "overall": 0.0,
+        "article": 0,
+        "deck": 0,
+        "video": 0,
+        "comments": []
+      },
+      "key_learnings": [
+        "ComfyUI Qwen Image 正确工作流：CLIPLoader + VAELoader + CheckpointLoader + EmptySD3LatentImage",
+        "口播 concat 去静音：使用 prepare_compose_audio.py concat 而非 pad-tts"
+      ],
+      "assets": {
+        "photography_workflow": "cursor_generate_image",
+        "photography_style": "professional_food_photography"
+      },
+      "artifacts": {
+        "storyboard_photography": "runs/2026-04-11_canteen-guobao-tangcu-liji/storyboards/storyboard_photography.json",
+        "asset_manifest": "runs/2026-04-11_canteen-guobao-tangcu-liji/assets/asset_manifest.json",
+        "human_feedback": "runs/2026-04-11_canteen-guobao-tangcu-liji/qc/human_feedback.json"
+      },
+      "tags": [
+        "美食摄影"
+      ]
+    },
+    {
+      "run_id": "2026-04-13_biotech-career-guide_v4-formal",
+      "created_at": "2026-04-13T10:16:58.771921+00:00",
+      "themes": [],
+      "domain": "生物科技本科升学与职业规划（家长向）",
+      "rating": {
+        "overall": 0.0,
+        "article": 0,
+        "deck": 0,
+        "video": 0,
+        "comments": []
+      },
+      "key_learnings": [],
+      "assets": {
+        "photography_workflow": "cursor_generate_image",
+        "photography_style": ""
+      },
+      "artifacts": {
+        "asset_manifest": "runs/2026-04-13_biotech-career-guide_v4-formal/assets/asset_manifest.json",
+        "human_feedback": "runs/2026-04-13_biotech-career-guide_v4-formal/qc/human_feedback.json"
+      },
+      "tags": []
+    },
+    {
+      "run_id": "2026-04-14_biotech-career-guide",
+      "theme": "生物技术专业升学与就业",
+      "completed_at": "2026-04-15T04:42:00Z",
+      "outputs": {
+        "article_words": 5200,
+        "ppt_pages": 12,
+        "video_duration_sec": 195,
+        "video_size_mb": 14.2
+      },
+      "highlights": [
+        "四条路径全覆盖（考研/出国/就业/转行）",
+        "决策矩阵工具",
+        "真实薪资数据支撑",
+        "Cursor 图像增强"
+      ],
+      "scores": {
+        "content_quality": 95,
+        "data_richness": 90,
+        "actionability": 90,
+        "visual_quality": 85
+      },
+      "tags": [
+        "升学",
+        "就业",
+        "生物技术",
+        "决策指南",
+        "大二学生"
+      ]
+    }
+  ],
+  "statistics": {
+    "total_runs": 2,
+    "avg_rating": 0.0,
+    "most_used_workflow": "cursor_generate_image",
+    "most_used_style": "",
+    "common_tags": [
+      "美食摄影"
+    ]
+  },
+  "last_updated": "2026-04-15T04:42:26.976391"
+}

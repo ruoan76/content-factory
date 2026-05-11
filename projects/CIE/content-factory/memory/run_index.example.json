@@ -1,0 +1,86 @@
+{
+  "version": "1.0",
+  "created_at": "2026-04-11T00:00:00Z",
+  "updated_at": "2026-04-11T00:00:00Z",
+  "runs": [
+    {
+      "run_id": "2026-04-11_canteen-guobao-tangcu-liji",
+      "created_at": "2026-04-11T08:00:00Z",
+      "themes": [
+        "食堂饮食文化",
+        "锅包肉 vs 糖醋里脊",
+        "配餐建议"
+      ],
+      "domain": "高校与单位食堂 / 东北与鲁式快餐语境下的荤甜口菜肴",
+      "rating": {
+        "overall": 4.5,
+        "article": 5,
+        "deck": 5,
+        "video": 4,
+        "comments": [
+          "配图非常精美，专业摄影写真质量",
+          "口播连贯，无段末静音",
+          "主题贴近生活，实用性强"
+        ]
+      },
+      "key_learnings": [
+        "ComfyUI Qwen Image 正确工作流：CLIPLoader + VAELoader + CheckpointLoader + EmptySD3LatentImage",
+        "摄影提示词结构：Professional + 主体 + 灯光 + 构图 + 色彩 + 8k",
+        "口播 concat 去静音：使用 prepare_compose_audio.py concat 而非 pad-tts"
+      ],
+      "assets": {
+        "photography_workflow": "comfyui_qwen_image",
+        "photography_style": "realistic_food_photography",
+        "tts_model": "mlx-qwen3-tts-1.7b",
+        "video_duration_sec": 245
+      },
+      "artifacts": {
+        "storyboard_photography": "runs/2026-04-11_canteen-guobao-tangcu-liji/storyboards/storyboard_photography.json",
+        "asset_manifest": "runs/2026-04-11_canteen-guobao-tangcu-liji/assets/asset_manifest.json",
+        "human_feedback": "runs/2026-04-11_canteen-guobao-tangcu-liji/qc/human_feedback.json"
+      },
+      "tags": ["美食摄影", "ComfyUI", "Qwen Image", "写实风格", "食堂文化"]
+    },
+    {
+      "run_id": "demo_run",
+      "created_at": "2026-04-10T00:00:00Z",
+      "themes": [
+        "内容工厂教学",
+        "工作流演示"
+      ],
+      "domain": "内容工厂系统教学与演示",
+      "rating": {
+        "overall": 4.0,
+        "article": 4,
+        "deck": 4,
+        "video": 4,
+        "comments": [
+          "教学性质，内容清晰",
+          "工作流完整演示"
+        ]
+      },
+      "key_learnings": [
+        "基础工作流验证",
+        "run 目录结构标准化"
+      ],
+      "assets": {
+        "photography_workflow": "cursor_generate_image",
+        "photography_style": "editorial-warm-v1",
+        "tts_model": "mlx-qwen3-tts-1.7b",
+        "video_duration_sec": 480
+      },
+      "artifacts": {
+        "storyboard": "runs/demo_run/storyboards/storyboard.json",
+        "asset_manifest": "runs/demo_run/assets/asset_manifest.json"
+      },
+      "tags": ["教学", "演示", "工作流"]
+    }
+  ],
+  "statistics": {
+    "total_runs": 2,
+    "avg_rating": 4.25,
+    "most_used_workflow": "comfyui_qwen_image",
+    "most_used_style": "realistic_food_photography",
+    "common_tags": ["美食摄影", "工作流", "ComfyUI"]
+  }
+}

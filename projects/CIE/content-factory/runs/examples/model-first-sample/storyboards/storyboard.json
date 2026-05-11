@@ -1,0 +1,311 @@
+{
+  "storyboard_id": "SB_EXAMPLE_MF_001",
+  "deck_ref": "EXAMPLE_MF_001",
+  "article_ref": "article-example-mf",
+  "deck_hash": "2dbe1213b509b3774e57bf65783842be38286c7ce9ea0d4e85a02d87f1426dc2",
+  "target_duration_sec": 180.0,
+  "estimated_duration_sec": 180.0,
+  "timing_mode": "audio_master",
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "slide_ref": "slide-01",
+      "title": "企业软件产品解读",
+      "voiceover": "各位好，本样板 run 演示企业软件产品解读类 deck 的结构：封面只放标题与副线，细节在后续分页展开。",
+      "duration_sec": 15.0,
+      "caption_lines": [
+        "各位好，本样板 run 演示企业软件产品解读类 deck 的结构：封面只放标题与副线，",
+        "细节在后续分页展开。"
+      ],
+      "visual_notes": "企业风信息图：封面；蓝灰留白，无大段正文，无商标。",
+      "scene_type": "metaphor",
+      "camera": "pan",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ],
+      "audio_alignment": {
+        "start_sec": 0.0,
+        "end_sec": 15.0,
+        "timing_mode": "audio_master"
+      }
+    },
+    {
+      "scene_id": "scene-02",
+      "slide_ref": "slide-02",
+      "title": "本讲目标与听众",
+      "voiceover": "本讲面向采购与业务负责人，目标是让你能复述产品价值与边界，并能衔接后续概念验证讨论。",
+      "duration_sec": 15.0,
+      "caption_lines": [
+        "本讲面向采购与业务负责人，目标是让你能复述产品价值与边界，",
+        "并能衔接后续概念验证讨论。"
+      ],
+      "visual_notes": "企业风信息图：目标；蓝灰留白，无大段正文，无商标。",
+      "scene_type": "diagram",
+      "camera": "static",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ],
+      "audio_alignment": {
+        "start_sec": 15.0,
+        "end_sec": 30.0,
+        "timing_mode": "audio_master"
+      }
+    },
+    {
+      "scene_id": "scene-03",
+      "slide_ref": "slide-03",
+      "title": "产品一句话定位",
+      "voiceover": "一句话定位要可验证：说清楚品类、服务对象与可量化结果，少用空泛的平台或智能这类大词。",
+      "duration_sec": 15.0,
+      "caption_lines": [
+        "一句话定位要可验证：说清楚品类、服务对象与可量化结果，",
+        "少用空泛的平台或智能这类大词。"
+      ],
+      "visual_notes": "企业风信息图：定位；蓝灰留白，无大段正文，无商标。",
+      "scene_type": "diagram",
+      "camera": "zoom_out",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ],
+      "audio_alignment": {
+        "start_sec": 30.0,
+        "end_sec": 45.0,
+        "timing_mode": "audio_master"
+      }
+    },
+    {
+      "scene_id": "scene-04",
+      "slide_ref": "slide-04",
+      "title": "核心用户与典型场景",
+      "voiceover": "核心用户分决策、管理、一线三类，每类给一个高频场景，不写虚构公司名，方便你对照自家组织。",
+      "duration_sec": 15.0,
+      "caption_lines": [
+        "核心用户分决策、管理、一线三类，每类给一个高频场景，",
+        "不写虚构公司名，方便你对照自家组织。"
+      ],
+      "visual_notes": "企业风信息图：用户；蓝灰留白，无大段正文，无商标。",
+      "scene_type": "diagram",
+      "camera": "zoom_in",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ],
+      "audio_alignment": {
+        "start_sec": 45.0,
+        "end_sec": 60.0,
+        "timing_mode": "audio_master"
+      }
+    },
+    {
+      "scene_id": "scene-05",
+      "slide_ref": "slide-05",
+      "title": "能力模块总览",
+      "voiceover": "能力模块按体验、业务、集成分层，标出与现有系统的对接面，以及数据驻留和审计相关能力。",
+      "duration_sec": 15.0,
+      "caption_lines": [
+        "能力模块按体验、业务、集成分层，标出与现有系统的对接面，",
+        "以及数据驻留和审计相关能力。"
+      ],
+      "visual_notes": "企业风信息图：架构；蓝灰留白，无大段正文，无商标。",
+      "scene_type": "diagram",
+      "camera": "pan",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ],
+      "audio_alignment": {
+        "start_sec": 60.0,
+        "end_sec": 75.0,
+        "timing_mode": "audio_master"
+      }
+    },
+    {
+      "scene_id": "scene-06",
+      "slide_ref": "slide-06",
+      "title": "差异化要点",
+      "voiceover": "差异化从交付周期、集成深度、合规认证展开，每条都要有可演示证据，避免点名贬低具体竞品。",
+      "duration_sec": 15.0,
+      "caption_lines": [
+        "差异化从交付周期、集成深度、合规认证展开，每条都要有可演示证据，",
+        "避免点名贬低具体竞品。"
+      ],
+      "visual_notes": "企业风信息图：差异；蓝灰留白，无大段正文，无商标。",
+      "scene_type": "diagram",
+      "camera": "static",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ],
+      "audio_alignment": {
+        "start_sec": 75.0,
+        "end_sec": 90.0,
+        "timing_mode": "audio_master"
+      }
+    },
+    {
+      "scene_id": "scene-07",
+      "slide_ref": "slide-07",
+      "title": "实施与上线路径",
+      "voiceover": "实施路径写清试点范围、里程碑和验收标准，并提示变更窗口与培训，方便和对方项目管理节奏对齐。",
+      "duration_sec": 15.0,
+      "caption_lines": [
+        "实施路径写清试点范围、里程碑和验收标准，并提示变更窗口与培训，",
+        "方便和对方项目管理节奏对齐。"
+      ],
+      "visual_notes": "企业风信息图：实施；蓝灰留白，无大段正文，无商标。",
+      "scene_type": "diagram",
+      "camera": "zoom_out",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ],
+      "audio_alignment": {
+        "start_sec": 90.0,
+        "end_sec": 105.0,
+        "timing_mode": "audio_master"
+      }
+    },
+    {
+      "scene_id": "scene-08",
+      "slide_ref": "slide-08",
+      "title": "集成、安全与权限",
+      "voiceover": "安全与权限覆盖身份角色、审计日志、加密与密钥；私有化与 SaaS 差异用一句话点破，并提示接口速率限制。",
+      "duration_sec": 15.0,
+      "caption_lines": [
+        "安全与权限覆盖身份角色、审计日志、加密与密钥；私有化与 SaaS 差异用一句话点破，",
+        "并提示接口速率限制。"
+      ],
+      "visual_notes": "企业风信息图：安全；蓝灰留白，无大段正文，无商标。",
+      "scene_type": "diagram",
+      "camera": "zoom_in",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ],
+      "audio_alignment": {
+        "start_sec": 105.0,
+        "end_sec": 120.0,
+        "timing_mode": "audio_master"
+      }
+    },
+    {
+      "scene_id": "scene-09",
+      "slide_ref": "slide-09",
+      "title": "采购与定价形态",
+      "voiceover": "采购形态举订阅、按量或混合之一即可，同时点出实施培训运维等隐含成本，并提示合同与 SLA 附件。",
+      "duration_sec": 15.0,
+      "caption_lines": [
+        "采购形态举订阅、按量或混合之一即可，同时点出实施培训运维等隐含成本，",
+        "并提示合同与 SLA 附件。"
+      ],
+      "visual_notes": "企业风信息图：商务；蓝灰留白，无大段正文，无商标。",
+      "scene_type": "diagram",
+      "camera": "pan",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ],
+      "audio_alignment": {
+        "start_sec": 120.0,
+        "end_sec": 135.0,
+        "timing_mode": "audio_master"
+      }
+    },
+    {
+      "scene_id": "scene-10",
+      "slide_ref": "slide-10",
+      "title": "参考案例结构",
+      "voiceover": "案例用行业加规模区间加解决的问题，指标用区间匿名化表达，并复盘风险与规避。",
+      "duration_sec": 15.0,
+      "caption_lines": [
+        "案例用行业加规模区间加解决的问题，指标用区间匿名化表达，",
+        "并复盘风险与规避。"
+      ],
+      "visual_notes": "企业风信息图：案例；蓝灰留白，无大段正文，无商标。",
+      "scene_type": "diagram",
+      "camera": "static",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ],
+      "audio_alignment": {
+        "start_sec": 135.0,
+        "end_sec": 150.0,
+        "timing_mode": "audio_master"
+      }
+    },
+    {
+      "scene_id": "scene-11",
+      "slide_ref": "slide-11",
+      "title": "风险、合规与治理",
+      "voiceover": "风险与合规提醒数据出境、个人信息与行业监管；若含智能能力要强调人类终审，并提示退出与迁移。",
+      "duration_sec": 15.0,
+      "caption_lines": [
+        "风险与合规提醒数据出境、个人信息与行业监管；若含智能能力要强调人类终审，",
+        "并提示退出与迁移。"
+      ],
+      "visual_notes": "企业风信息图：风险；蓝灰留白，无大段正文，无商标。",
+      "scene_type": "diagram",
+      "camera": "zoom_out",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ],
+      "audio_alignment": {
+        "start_sec": 150.0,
+        "end_sec": 165.0,
+        "timing_mode": "audio_master"
+      }
+    },
+    {
+      "scene_id": "scene-12",
+      "slide_ref": "slide-12",
+      "title": "建议的下一步",
+      "voiceover": "收尾给两周内三件事：对齐场景、安排概念验证、拉通安全评审；责任写到角色层，本 deck 与文章可作附件。",
+      "duration_sec": 15.0,
+      "caption_lines": [
+        "收尾给两周内三件事：对齐场景、安排概念验证、拉通安全评审；",
+        "责任写到角色层，本 deck 与文章可作附件。"
+      ],
+      "visual_notes": "企业风信息图：行动；蓝灰留白，无大段正文，无商标。",
+      "scene_type": "diagram",
+      "camera": "zoom_in",
+      "motion_intensity": "medium",
+      "beat_points": [
+        "起",
+        "承",
+        "合"
+      ],
+      "audio_alignment": {
+        "start_sec": 165.0,
+        "end_sec": 180.0,
+        "timing_mode": "audio_master"
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "_comment": "视觉风格配置 - 用于 deck.render 阶段的视觉卡片生成",
+  "_version": "1.0.0",
+  "_description": "定义不同主题的配色方案和版式规则",
+  
+  "profiles": {
+    "governance": {
+      "_description": "治理/审批/合规主题",
+      "bg": [229, 242, 255],
+      "accent": [0, 102, 204],
+      "dark": [15, 66, 120],
+      "keywords": ["治理", "审批", "合规", "监管", "HITL", "风险"]
+    },
+    "operations": {
+      "_description": "运维/IT/基础设施主题",
+      "bg": [236, 244, 250],
+      "accent": [43, 108, 176],
+      "dark": [26, 54, 93],
+      "keywords": ["运维", "IT", "基础设施", "监控", "告警", "自动化"]
+    },
+    "career": {
+      "_description": "岗位/能力/组织变革主题",
+      "bg": [242, 237, 255],
+      "accent": [124, 58, 237],
+      "dark": [76, 29, 149],
+      "keywords": ["岗位", "能力", "组织", "变革", "技能", "培训"]
+    },
+    "workflow": {
+      "_description": "工作流/协作/流程主题",
+      "bg": [232, 244, 232],
+      "accent": [76, 175, 80],
+      "dark": [27, 94, 32],
+      "keywords": ["工作流", "协作", "流程", "效率", "自动化"]
+    },
+    "default": {
+      "_description": "默认配色方案",
+      "bg": [248, 251, 255],
+      "accent": [0, 122, 204],
+      "dark": [18, 84, 140]
+    }
+  },
+  
+  "layout": {
+    "_description": "版式规则配置",
+    "text_width_ratio": 0.6,
+    "image_width_ratio": 0.4,
+    "bullet_max_count": 5,
+    "visual_card": {
+      "width": 980,
+      "height": 760,
+      "top_bar_height": 18,
+      "title_font_size": 44,
+      "bullet_font_size": 40,
+      "note_font_size": 28
+    },
+    "geometric_shapes": {
+      "rounded_rect_count": 4,
+      "rounded_rect_width": 160,
+      "rounded_rect_height": 90,
+      "rounded_rect_radius": 18,
+      "chart_bar_count": 5,
+      "chart_bar_max_height": 320
+    }
+  },
+  
+  "auto_select_rules": {
+    "_description": "根据 slide.title 和 visual_hint 自动选择配色方案",
+    "priority": ["governance", "operations", "career", "workflow", "default"],
+    "matching_strategy": "keyword_match"
+  }
+}
